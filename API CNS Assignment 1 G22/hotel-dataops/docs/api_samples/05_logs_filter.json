@@ -1,0 +1,83 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/logs/filter",
+    "body": {
+      "logs": {
+        "flow_run_id": {
+          "any_": [
+            "01a24f0e-5eaf-7f45-905b-3c016d7128eb"
+          ]
+        }
+      },
+      "sort": "TIMESTAMP_ASC",
+      "limit": 200
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "01a24f10-26da-7f5a-a886-b56148123fec",
+        "created": "2026-12-07T05:53:08.325822Z",
+        "updated": "2026-12-07T05:53:08.325842Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Beginning flow run 'straight-ape' for flow 'hotel-cancellation-dataops-pipeline'",
+        "timestamp": "2026-12-07T05:53:06.119392Z",
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a24f10-26da-710f-b904-a9ed7a885572",
+        "created": "2026-12-07T05:53:08.325845Z",
+        "updated": "2026-12-07T05:53:08.325848Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "=== Hotel cancellation DataOps pipeline started ===",
+        "timestamp": "2026-12-07T05:53:06.131082Z",
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a24f10-26da-76e4-9a80-90afa81d63f0",
+        "created": "2026-12-07T05:53:08.325850Z",
+        "updated": "2026-12-07T05:53:08.325852Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "@@@ IngestData Start @@@",
+        "timestamp": "2026-12-07T05:53:06.164539Z",
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-1e72-7201-a37e-7a4f2646f5e2",
+        "worker_id": null
+      },
+      {
+        "id": "01a24f10-26da-75c2-abc0-c082e00dd11f",
+        "created": "2026-12-07T05:53:08.325855Z",
+        "updated": "2026-12-07T05:53:08.325857Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Reading dataset from /home/claude/hotel-dataops/data/hotel_bookings.csv",
+        "timestamp": "2026-12-07T05:53:06.165387Z",
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-1e72-7201-a37e-7a4f2646f5e2",
+        "worker_id": null
+      },
+      {
+        "id": "01a24f10-26da-7ad8-892a-6d7d8e3d3cdb",
+        "created": "2026-12-07T05:53:08.325860Z",
+        "updated": "2026-12-07T05:53:08.325862Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Ingested 119390 bookings x 32 columns",
+        "timestamp": "2026-12-07T05:53:06.480448Z",
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-1e72-7201-a37e-7a4f2646f5e2",
+        "worker_id": null
+      }
+    ],
+    "note": "72 items returned, first 5 shown"
+  }
+}

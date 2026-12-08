@@ -1,0 +1,81 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/artifacts/filter",
+    "body": {
+      "artifacts": {
+        "key": {
+          "like_": "hotel-"
+        }
+      },
+      "sort": "CREATED_DESC",
+      "limit": 20
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "565ba4a7-0a76-440d-962a-900d6668ca6a",
+        "created": "2026-12-07T05:53:34.238438Z",
+        "updated": "2026-12-07T05:53:34.238438Z",
+        "key": "hotel-run-summary",
+        "type": "markdown",
+        "description": "Key metrics of the latest pipeline run",
+        "data": "# Hotel cancellation pipeline - run summary\n\n- **run_finished_utc**: 2026-12-07T05:53:34+00:00\n- **duration_seconds**: 28.1\n- **rows_raw**: 119390\n- **rows_clean**: 119209\n- **columns_encoded**: 99\n- **missing_values_found**: 129425\n- **cancellation_rate_pct**: 37.08\n- **top_feature**: deposit_type_Non Refund\n- **top_categorical_association**: deposit_type",
+        "metadata_": null,
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-629c-71de-b3e2-910404e3b4d9"
+      },
+      {
+        "id": "ceb01c8a-464c-4adb-a4f3-232c2cf7c455",
+        "created": "2026-12-07T05:53:23.595401Z",
+        "updated": "2026-12-07T05:53:23.595401Z",
+        "key": "hotel-feature-importance",
+        "type": "table",
+        "description": "Top 15 features by Random Forest importance, with mutual information",
+        "data": "[{\"feature\": \"deposit_type_Non Refund\", \"rf_importance\": 0.1511, \"mutual_info\": 0.131}, {\"feature\": \"deposit_type_No Deposit\", \"rf_importance\": 0.1248, \"mutual_info\": 0.1359}, {\"feature\": \"country_PRT\", \"rf_importance\": 0.0998, \"mutual_info\": 0.0563}, {\"feature\": \"lead_time\", \"rf_importance\": 0.0877, \"mutual_info\": 0.082}, {\"feature\": \"total_of_special_requests\", \"rf_importance\": 0.069, \"mutual_info\": 0.0381}, {\"feature\": \"room_changed\", \"rf_importance\": 0.0509, \"mutual_info\": 0.0409}, {\"feature\": \"previous_cancellations\", \"rf_importance\": 0.0455, \"mutual_info\": 0.0447}, {\"feature\": \"market_segment_Online TA\", \"rf_importance\": 0.0405, \"mutual_info\": 0.0019}, {\"feature\": \"required_car_parking_spaces\", \"rf_importance\": 0.0302, \"mutual_info\": 0.0328}, {\"feature\": \"market_segment_Groups\", \"rf_importance\": 0.0247, \"mutual_info\": 0.0211}, {\"feature\": \"adr\", \"rf_importance\": 0.0236, \"mutual_info\": 0.0782}, {\"feature\": \"market_segment_Offline TA/TO\", \"rf_importance\": 0.0211, \"mutual_info\": 0.0}, {\"feature\": \"customer_type_Transient\", \"rf_importance\": 0.0199, \"mutual_info\": 0.0122}, {\"feature\": \"booking_changes\", \"rf_importance\": 0.0181, \"mutual_info\": 0.0166}, {\"feature\": \"customer_type_Transient-Party\", \"rf_importance\": 0.017, \"mutual_info\": 0.011}]",
+        "metadata_": null,
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-3133-7842-a93b-a45cbfd3824d"
+      },
+      {
+        "id": "a0ccdf02-2041-49bd-89df-c50afc0437ea",
+        "created": "2026-12-07T05:53:07.938070Z",
+        "updated": "2026-12-07T05:53:07.938070Z",
+        "key": "hotel-cancel-rate-by-lead-time",
+        "type": "table",
+        "description": "Cancellation rate by lead-time bin",
+        "data": "[{\"lead_time_bin\": \"0-7d\", \"bookings\": 19635, \"cancel_rate_pct\": 9.6}, {\"lead_time_bin\": \"8-30d\", \"bookings\": 18945, \"cancel_rate_pct\": 27.89}, {\"lead_time_bin\": \"31-90d\", \"bookings\": 29529, \"cancel_rate_pct\": 37.73}, {\"lead_time_bin\": \"91-180d\", \"bookings\": 26420, \"cancel_rate_pct\": 44.74}, {\"lead_time_bin\": \"181-365d\", \"bookings\": 21533, \"cancel_rate_pct\": 55.46}, {\"lead_time_bin\": \">1y\", \"bookings\": 3147, \"cancel_rate_pct\": 67.65}]",
+        "metadata_": null,
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-251f-70ce-b165-91415ab63c99"
+      },
+      {
+        "id": "8eeec713-ed46-4cba-bcdc-3c1a111e0bba",
+        "created": "2026-12-07T05:53:07.856352Z",
+        "updated": "2026-12-07T05:53:07.856352Z",
+        "key": "hotel-correlation",
+        "type": "markdown",
+        "description": "Correlation coefficients",
+        "data": "## Pearson correlation with is_canceled\n\n|  | pearson_r |\n|---|---|\n| lead_time | 0.2930 |\n| total_of_special_requests | -0.2350 |\n| required_car_parking_spaces | -0.1960 |\n| booking_changes | -0.1450 |\n| previous_cancellations | 0.1100 |\n| days_in_waiting_list | 0.0540 |\n| adr | 0.0480 |\n| total_guests | 0.0450 |\n| total_nights | 0.0190 |\n\n## Pearson correlation matrix\n\n|  | lead_time | adr | total_nights | total_guests | booking_changes | previous_cancellations | days_in_waiting_list | total_of_special_requests | required_car_parking_spaces | is_canceled |\n|---|---|---|---|---|---|---|---|---|---|---|\n| lead_time | 1.0000 | -0.0680 | 0.1580 | 0.0700 | 0.0020 | 0.0860 | 0.1700 | -0.0960 | -0.1170 | 0.2930 |\n| adr | -0.0680 | 1.0000 | 0.0740 | 0.3820 | 0.0270 | -0.0690 | -0.0430 | 0.1820 | 0.0590 | 0.0480 |\n| total_nights | 0.1580 | 0.0740 | 1.0000 | 0.1190 | 0.0790 | -0.0150 | -0.0230 | 0.0800 | -0.0260 | 0.0190 |\n| total_guests | 0.0700 | 0.3820 | 0.1190 | 1.0000 | 0.0070 | -0.0200 | -0.0270 | 0.1570 | 0.0480 | 0.0450 |\n| booking_changes | 0.0020 | 0.0270 | 0.0790 | 0.0070 | 1.0000 | -0.0270 | -0.0120 | 0.0550 | 0.0670 | -0.1450 |\n| previous_cancellations | 0.0860 | -0.0690 | -0.0150 | -0.0200 | -0.0270 | 1.0000 | 0.0060 | -0.0480 | -0.0190 | 0.1100 |\n| days_in_waiting_list | 0.1700 | -0.0430 | -0.0230 | -0.0270 | -0.0120 | 0.0060 | 1.0000 | -0.0830 | -0.0310 | 0.0540 |\n| total_of_special_requests | -0.0960 | 0.1820 | 0.0800 | 0.1570 | 0.0550 | -0.0480 | -0.0830 | 1.0000 | 0.0830 | -0.2350 |\n| required_car_parking_spaces | -0.1170 | 0.0590 | -0.0260 | 0.0480 | 0.0670 | -0.0190 | -0.0310 | 0.0830 | 1.0000 | -0.1960 |\n| is_canceled | 0.2930 | 0.0480 | 0.0190 | 0.0450 | -0.1450 | 0.1100 | 0.0540 | -0.2350 | -0.1960 | 1.0000 |\n\n## Spearman correlation matrix\n\n|  | lead_time | adr | total_nights | total_guests | booking_changes | previous_cancellations | days_in_waiting_list | total_of_special_requests | required_car_parking_spaces | is_canceled |\n|---|---|---|---|---|---|---|---|---|---|---|\n| lead_time | 1.0000 | 0.0130 | 0.3120 | 0.1530 | -0.0070 | 0.1710 | 0.1530 | -0.0740 | -0.1420 | 0.3160 |\n| adr | 0.0130 | 1.0000 | 0.1070 | 0.3570 | 0.0080 | -0.1500 | -0.0400 | 0.1970 | 0.0330 | 0.0500 |\n| total_nights | 0.3120 | 0.1070 | 1.0000 | 0.2010 | 0.0640 | -0.0760 | -0.0190 | 0.1010 | -0.0420 | 0.0370 |\n| total_guests | 0.1530 | 0.3570 | 0.2010 | 1.0000 | -0.0240 | -0.0600 | -0.0550 | 0.1960 | 0.0440 | 0.0500 |\n| booking_changes | -0.0070 | 0.0080 | 0.0640 | -0.0240 | 1.0000 | -0.0730 | -0.0190 | 0.0420 | 0.0760 | -0.1840 |\n| previous_cancellations | 0.1710 | -0.1500 | -0.0760 | -0.0600 | -0.0730 | 1.0000 | 0.1160 | -0.1300 | -0.0440 | 0.2700 |\n| days_in_waiting_list | 0.1530 | -0.0400 | -0.0190 | -0.0550 | -0.0190 | 0.1160 | 1.0000 | -0.1230 | -0.0430 | 0.0980 |\n| total_of_special_requests | -0.0740 | 0.1970 | 0.1010 | 0.1960 | 0.0420 | -0.1300 | -0.1230 | 1.0000 | 0.0880 | -0.2590 |\n| required_car_parking_spaces | -0.1420 | 0.0330 | -0.0420 | 0.0440 | 0.0760 | -0.0440 | -0.0430 | 0.0880 | 1.0000 | -0.1980 |\n| is_canceled | 0.3160 | 0.0500 | 0.0370 | 0.0500 | -0.1840 | 0.2700 | 0.0980 | -0.2590 | -0.1980 | 1.0000 |",
+        "metadata_": null,
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-2151-7be5-b524-6ce2d15a7b37"
+      },
+      {
+        "id": "2e578cd1-fc64-46dc-8ba9-addc19abb3c1",
+        "created": "2026-12-07T05:53:07.841503Z",
+        "updated": "2026-12-07T05:53:07.841503Z",
+        "key": "hotel-categorical-association",
+        "type": "table",
+        "description": "Cram\u00e9r's V and chi-square p-value of each categorical feature vs cancellation",
+        "data": "[{\"feature\": \"deposit_type\", \"cramers_v\": 0.4815, \"chi2_p_value\": 0.0}, {\"feature\": \"country\", \"cramers_v\": 0.362, \"chi2_p_value\": 0.0}, {\"feature\": \"market_segment\", \"cramers_v\": 0.267, \"chi2_p_value\": 0.0}, {\"feature\": \"assigned_room_type\", \"cramers_v\": 0.2016, \"chi2_p_value\": 0.0}, {\"feature\": \"distribution_channel\", \"cramers_v\": 0.1772, \"chi2_p_value\": 0.0}, {\"feature\": \"hotel\", \"cramers_v\": 0.1371, \"chi2_p_value\": 0.0}, {\"feature\": \"customer_type\", \"cramers_v\": 0.1366, \"chi2_p_value\": 0.0}, {\"feature\": \"reserved_room_type\", \"cramers_v\": 0.0728, \"chi2_p_value\": 4.31e-131}, {\"feature\": \"arrival_date_month\", \"cramers_v\": 0.0699, \"chi2_p_value\": 9.53e-118}, {\"feature\": \"meal\", \"cramers_v\": 0.0506, \"chi2_p_value\": 8.89e-65}]",
+        "metadata_": null,
+        "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "task_run_id": "01a24f10-2151-7be5-b524-6ce2d15a7b37"
+      }
+    ],
+    "note": "20 items returned, first 5 shown"
+  }
+}

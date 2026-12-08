@@ -1,0 +1,464 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/flow_runs/filter",
+    "body": {
+      "deployments": {
+        "id": {
+          "any_": [
+            "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED",
+              "FAILED",
+              "CRASHED",
+              "RUNNING"
+            ]
+          }
+        }
+      },
+      "sort": "START_TIME_DESC",
+      "limit": 5
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+        "created": "2026-12-07T05:51:11.542284Z",
+        "updated": "2026-12-07T05:53:34.292000Z",
+        "name": "straight-ape",
+        "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "state_id": "01a24f10-8c4c-727c-9d52-719b190a11c4",
+        "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+        "deployment_version": "5568911819daeb0e1a0924d30c3c5749",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "5568911819daeb0e1a0924d30c3c5749",
+        "parameters": {
+          "source": "auto"
+        },
+        "idempotency_key": "scheduled c3aa43a3-dc7e-442b-be19-aaf5a32e43d5 29b72a28-b77c-453b-8024-60798e55add9 2026-12-07 05:53:06.492244+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "hotel",
+          "assignment-1"
+        ],
+        "labels": {
+          "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+          "prefect.deployment.id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-12-07T05:53:06.492244Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-12-07T05:53:06.091356Z",
+        "end_time": "2026-12-07T05:53:34.284517Z",
+        "total_run_time": 28.193161,
+        "estimated_run_time": 28.193161,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "29b72a28-b77c-453b-8024-60798e55add9",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a24f10-8c4c-727c-9d52-719b190a11c4",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-12-07T05:53:34.284517Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a24f0e-5eaf-7f45-905b-3c016d7128eb",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "154dfc01-9603-4724-8e8f-ca61522f5b91",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "01a24ede-e1a0-722a-b976-50541ff9bd48",
+        "created": "2026-12-07T04:59:19.335139Z",
+        "updated": "2026-12-07T05:05:45.730000Z",
+        "name": "gorgeous-gorilla",
+        "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "state_id": "01a24ee4-c6fa-7041-8c44-9784565b5ae6",
+        "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+        "deployment_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "parameters": {
+          "source": "auto"
+        },
+        "idempotency_key": "scheduled c3aa43a3-dc7e-442b-be19-aaf5a32e43d5 4b5bc123-1c92-463f-9d96-76b081b309c9 2026-12-07 05:05:16.901746+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "hotel",
+          "assignment-1"
+        ],
+        "labels": {
+          "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+          "prefect.deployment.id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-12-07T05:05:16.901746Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-12-07T05:05:16.795018Z",
+        "end_time": "2026-12-07T05:05:45.722882Z",
+        "total_run_time": 28.927864,
+        "estimated_run_time": 28.927864,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "4b5bc123-1c92-463f-9d96-76b081b309c9",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a24ee4-c6fa-7041-8c44-9784565b5ae6",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-12-07T05:05:45.722882Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a24ede-e1a0-722a-b976-50541ff9bd48",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "4b7c5307-a788-4115-bba3-006de3658ab0",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "c606967b-c73a-4569-939c-92907ff9f450",
+        "created": "2026-12-07T05:04:10.599775Z",
+        "updated": "2026-12-07T05:04:50.304000Z",
+        "name": "imperial-degu",
+        "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "state_id": "01a24ee3-ee79-77da-8f73-5334076d3c21",
+        "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+        "deployment_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "parameters": {
+          "source": "auto"
+        },
+        "idempotency_key": null,
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "dataops",
+          "assignment-1",
+          "hotel"
+        ],
+        "labels": {
+          "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+          "prefect.deployment.id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-12-07T05:04:10.599631Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-12-07T05:04:19.161126Z",
+        "end_time": "2026-12-07T05:04:50.297515Z",
+        "total_run_time": 31.136389,
+        "estimated_run_time": 31.136389,
+        "estimated_start_time_delta": 8.561495,
+        "auto_scheduled": false,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": null,
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a24ee3-ee79-77da-8f73-5334076d3c21",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-12-07T05:04:50.297515Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "c606967b-c73a-4569-939c-92907ff9f450",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "ffa1ab0a-8489-4edd-b852-59670f51cf42",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "01a24ede-e1a0-716e-b2e8-06cc53bf31bd",
+        "created": "2026-12-07T04:59:19.335125Z",
+        "updated": "2026-12-07T05:03:45.474000Z",
+        "name": "imposing-hound",
+        "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "state_id": "01a24ee2-f13c-78c6-bf0c-914dcfce91ba",
+        "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+        "deployment_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "parameters": {
+          "source": "auto"
+        },
+        "idempotency_key": "scheduled c3aa43a3-dc7e-442b-be19-aaf5a32e43d5 4b5bc123-1c92-463f-9d96-76b081b309c9 2026-12-07 05:03:16.901746+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "hotel",
+          "assignment-1"
+        ],
+        "labels": {
+          "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+          "prefect.deployment.id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-12-07T05:03:16.901746Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-12-07T05:03:17.000172Z",
+        "end_time": "2026-12-07T05:03:45.468375Z",
+        "total_run_time": 28.468203,
+        "estimated_run_time": 28.468203,
+        "estimated_start_time_delta": 0.098426,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "4b5bc123-1c92-463f-9d96-76b081b309c9",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a24ee2-f13c-78c6-bf0c-914dcfce91ba",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-12-07T05:03:45.468375Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a24ede-e1a0-716e-b2e8-06cc53bf31bd",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "0ca5ddd8-91ee-4594-bcce-320d524b695c",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "01a24ede-e1a0-74fd-a99e-00d941a70f5b",
+        "created": "2026-12-07T04:59:19.335091Z",
+        "updated": "2026-12-07T05:01:45.904000Z",
+        "name": "quick-bull",
+        "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "state_id": "01a24ee1-1e27-7bb0-b7dd-1c96df252e0f",
+        "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+        "deployment_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "ba6e261c479bdd8bf871dc9f9a4c4cfc",
+        "parameters": {
+          "source": "auto"
+        },
+        "idempotency_key": "scheduled c3aa43a3-dc7e-442b-be19-aaf5a32e43d5 4b5bc123-1c92-463f-9d96-76b081b309c9 2026-12-07 05:01:16.901746+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "dataops",
+          "hotel",
+          "assignment-1"
+        ],
+        "labels": {
+          "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+          "prefect.deployment.id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-12-07T05:01:16.901746Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-12-07T05:01:16.409183Z",
+        "end_time": "2026-12-07T05:01:45.895497Z",
+        "total_run_time": 29.486314,
+        "estimated_run_time": 29.486314,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "4b5bc123-1c92-463f-9d96-76b081b309c9",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a24ee1-1e27-7bb0-b7dd-1c96df252e0f",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-12-07T05:01:45.895497Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a24ede-e1a0-74fd-a99e-00d941a70f5b",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "e6d61ce9-05fc-498a-9874-24040da4714b",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/flows/filter",
+    "body": {
+      "flows": {
+        "name": {
+          "any_": [
+            "hotel-cancellation-dataops-pipeline"
+          ]
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+        "created": "2026-12-07T04:58:29.872706Z",
+        "updated": "2026-12-07T04:58:29.872729Z",
+        "name": "hotel-cancellation-dataops-pipeline",
+        "tags": [],
+        "labels": {}
+      }
+    ]
+  }
+}

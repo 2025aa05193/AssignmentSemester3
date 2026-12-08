@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/deployments/name/hotel-cancellation-dataops-pipeline/does-not-exist",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "detail": "Deployment not found"
+    }
+  }
+}

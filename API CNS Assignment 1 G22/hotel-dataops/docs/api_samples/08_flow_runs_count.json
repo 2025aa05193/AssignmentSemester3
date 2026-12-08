@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/flow_runs/count",
+    "body": {
+      "deployments": {
+        "id": {
+          "any_": [
+            "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "FAILED",
+              "CRASHED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/deployments/name/hotel-cancellation-dataops-pipeline/hotel-every-2-min",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+      "created": "2026-12-07T04:59:16.907566Z",
+      "updated": "2026-12-07T05:51:06.514000Z",
+      "name": "hotel-every-2-min",
+      "version": "5568911819daeb0e1a0924d30c3c5749",
+      "description": "Hotel booking cancellation pre-processing + EDA pipeline, scheduled every 2 minutes",
+      "flow_id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
+      "paused": false,
+      "schedules": [
+        {
+          "id": "29b72a28-b77c-453b-8024-60798e55add9",
+          "created": "2026-12-07T05:51:06.532702Z",
+          "updated": "2026-12-07T05:51:06.532714Z",
+          "deployment_id": "c3aa43a3-dc7e-442b-be19-aaf5a32e43d5",
+          "schedule": {
+            "interval": 120.0,
+            "anchor_date": "2026-12-07T05:51:06.492244Z",
+            "timezone": "UTC"
+          },
+          "active": true,
+          "max_scheduled_runs": null,
+          "parameters": {},
+          "slug": null
+        }
+      ],
+      "concurrency_limit": null,
+      "global_concurrency_limit": null,
+      "concurrency_options": null,
+      "job_variables": {},
+      "parameters": {
+        "source": "auto"
+      },
+      "tags": [
+        "dataops",
+        "hotel",
+        "assignment-1"
+      ],
+      "labels": {
+        "prefect.flow.id": "eaa012c3-101c-4c02-9e01-313200a1ecee"
+      },
+      "work_queue_name": null,
+      "work_queue_id": null,
+      "last_polled": "2026-12-07T05:53:33.321565Z",
+      "parameter_openapi_schema": {
+        "title": "Parameters",
+        "type": "object",
+        "properties": {
+          "source": {
+            "default": "auto",
+            "position": 0,
+            "title": "source",
+            "type": "string"
+          }
+        }
+      },
+      "path": ".",
+      "pull_steps": null,
+      "entrypoint": "pipeline/hotel_pipeline.py:hotel_pipeline",
+      "storage_document_id": null,
+      "infrastructure_document_id": null,
+      "created_by": null,
+      "updated_by": null,
+      "work_pool_name": null,
+      "status": "READY",
+      "enforce_parameter_schema": true
+    }
+  }
+}

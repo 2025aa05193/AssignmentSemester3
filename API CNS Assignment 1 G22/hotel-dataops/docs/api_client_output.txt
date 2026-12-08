@@ -1,0 +1,48 @@
+Prefect API: http://127.0.0.1:4200/api
+
+Calling APIs:
+  [PASS] POST /flows/filter -> HTTP 200 (expected 200)
+  [PASS] GET /deployments/name/hotel-cancellation-dataops-pipeline/hotel-every-2-min -> HTTP 200 (expected 200)
+  [PASS] POST /flow_runs/filter -> HTTP 200 (expected 200)
+  [PASS] POST /task_runs/filter -> HTTP 200 (expected 200)
+  [PASS] POST /logs/filter -> HTTP 200 (expected 200)
+  [PASS] POST /artifacts/filter -> HTTP 200 (expected 200)
+  [PASS] POST /flow_runs/count -> HTTP 200 (expected 200)
+  [PASS] POST /flow_runs/count -> HTTP 200 (expected 200)
+  [PASS] POST /flow_runs/count -> HTTP 200 (expected 200)
+  [PASS] POST /deployments/c3aa43a3-dc7e-442b-be19-aaf5a32e43d5/create_flow_run -> HTTP 201 (expected 201)
+  [PASS] GET /deployments/name/hotel-cancellation-dataops-pipeline/does-not-exist -> HTTP 404 (expected 404)
+
+================ APPLICATION DETAILS (via Prefect API) ================
+1. Flow         : hotel-cancellation-dataops-pipeline (id eaa012c3-101c-4c02-9e01-313200a1ecee, created 2026-12-07T04:58:29)
+2. Deployment   : hotel-every-2-min | status READY | paused False
+                  schedule every 120.0 s | tags ['dataops', 'hotel', 'assignment-1'] | entrypoint pipeline/hotel_pipeline.py:hotel_pipeline
+3. Run history  : 5 completed, 0 failed/crashed, 31 scheduled ahead
+   Latest runs  :
+     - straight-ape           Completed  start 2026-12-07T05:53:06  28.2s
+     - gorgeous-gorilla       Completed  start 2026-12-07T05:05:16  28.9s
+     - imperial-degu          Completed  start 2026-12-07T05:04:19  31.1s
+     - imposing-hound         Completed  start 2026-12-07T05:03:17  28.5s
+     - quick-bull             Completed  start 2026-12-07T05:01:16  29.5s
+4. Task runs of 'straight-ape':
+     - ingest-data-3a7                  Completed
+     - summary-statistics-ac7           Completed
+     - check-missing-values-11e         Completed
+     - impute-and-clean-c72             Completed
+     - normalize-data-be0               Completed
+     - correlation-analysis-4c3         Completed
+     - binning-28e                      Completed
+     - univariate-analysis-f8a          Completed
+     - bivariate-analysis-4df           Completed
+     - encoding-1f0                     Completed
+     - feature-importance-880           Completed
+     - publish-run-summary-27e          Completed
+5. Logs         : 72 log lines for 'straight-ape', e.g.
+     2026-12-07T05:53:06  Beginning flow run 'straight-ape' for flow 'hotel-cancellation-dataops-pipeline'
+     2026-12-07T05:53:06  === Hotel cancellation DataOps pipeline started ===
+     2026-12-07T05:53:06  @@@ IngestData Start @@@
+6. Artifacts    : 20 -> ['hotel-cancel-rate-by-lead-time', 'hotel-categorical-association', 'hotel-correlation', 'hotel-feature-importance', 'hotel-missing-values', 'hotel-run-summary', 'hotel-summary-stats']
+7. Triggered run: fictional-guillemot (SCHEDULED)
+=======================================================================
+
+Saved 11 request/response samples to /home/claude/hotel-dataops/docs/api_samples

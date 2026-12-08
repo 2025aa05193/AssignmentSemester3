@@ -1,0 +1,11 @@
+{
+  "run_finished_utc": "2026-12-07T05:54:16+00:00",
+  "duration_seconds": 29.13,
+  "rows_raw": 119390,
+  "rows_clean": 119209,
+  "columns_encoded": 99,
+  "missing_values_found": 129425,
+  "cancellation_rate_pct": 37.08,
+  "top_feature": "deposit_type_Non Refund",
+  "top_categorical_association": "deposit_type"
+}
