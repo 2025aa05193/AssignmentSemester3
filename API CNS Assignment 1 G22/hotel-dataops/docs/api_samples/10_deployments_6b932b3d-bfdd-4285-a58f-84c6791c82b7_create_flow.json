@@ -1,0 +1,117 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/deployments/6b932b3d-bfdd-4285-a58f-84c6791c82b7/create_flow_run",
+    "body": {
+      "parameters": {
+        "source": "auto"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "id": "06b17985-b482-7bff-8000-74a6816f1316",
+      "created": "2026-12-08T05:40:43.281022Z",
+      "updated": "2026-12-08T05:40:43.272709Z",
+      "name": "noisy-wolverine",
+      "flow_id": "f7ca612b-13a6-490a-8022-3a17381fb5b0",
+      "flow_name": "hotel-cancellation-dataops-pipeline",
+      "flow_version": null,
+      "state_id": "06b17985-b46d-7dba-8000-4de195226026",
+      "deployment_id": "6b932b3d-bfdd-4285-a58f-84c6791c82b7",
+      "deployment_version_id": "06b1792c-1eee-70ca-8000-eeecbe1f9852",
+      "deployment_version_info": {
+        "type": "vcs:git",
+        "version": "0be46e67",
+        "url": "https://github.com/2025aa05193/AssignmentSemester3.git",
+        "branch": "main",
+        "message": "API CNS Assignment first check-in",
+        "commit_sha": "0be46e67f4518ee7db8fce658a4f755184e78014",
+        "repository": "2025aa05193/AssignmentSemester3"
+      },
+      "deployment_version": "0be46e67",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {
+        "source": "auto"
+      },
+      "idempotency_key": null,
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": null,
+        "retry_delay": null,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "assignment-1",
+        "hotel",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "f7ca612b-13a6-490a-8022-3a17381fb5b0",
+        "prefect.flow.name": "hotel-cancellation-dataops-pipeline",
+        "prefect.deployment.id": "6b932b3d-bfdd-4285-a58f-84c6791c82b7",
+        "prefect.deployment.name": "hotel-every-2-min",
+        "prefect.deployment.version": "0be46e67",
+        "prefect.deployment.version-id": "06b1792c-1eee-70ca-8000-eeecbe1f9852",
+        "prefect.deployment.version-type": "vcs:git"
+      },
+      "parent_task_run_id": null,
+      "state_type": "SCHEDULED",
+      "state_name": "Scheduled",
+      "run_count": 0,
+      "expected_start_time": "2026-12-08T05:40:43.276806Z",
+      "next_scheduled_start_time": "2026-12-08T05:40:43.276806Z",
+      "start_time": null,
+      "end_time": null,
+      "total_run_time": 0.0,
+      "estimated_run_time": 0.0,
+      "estimated_start_time_delta": 0.069557,
+      "auto_scheduled": false,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "378071e3-7ba2-4ad1-8915-446409c804c6",
+        "type": "USER",
+        "display_value": "theta498-townes"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b17985-b46d-7dba-8000-4de195226026",
+        "type": "SCHEDULED",
+        "name": "Scheduled",
+        "timestamp": "2026-12-08T05:40:43.276830Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b17985-b482-7bff-8000-74a6816f1316",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": "2026-12-08T05:40:43.276806Z",
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    }
+  }
+}

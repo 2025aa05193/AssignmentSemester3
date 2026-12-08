@@ -1,30 +1,27 @@
 {
   "info": {
+    "_postman_id": "b657aa05-fca0-4ff0-a2ef-551855013960",
     "name": "Hotel Cancellation DataOps - Prefect API",
+    "description": "Set api_url to https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID> and api_key to your Prefect Cloud API key. Run requests in order (2 sets deployment_id, 3 sets flow_run_id).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Set api_url to https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID> and api_key to your Prefect Cloud API key. Run requests in order (2 sets deployment_id, 3 sets flow_run_id)."
+    "_exporter_id": "56739267",
+    "_collection_link": "https://go.postman.co/collection/56739267-b657aa05-fca0-4ff0-a2ef-551855013960?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "api_url",
-      "value": "https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>"
-    },
-    {
-      "key": "api_key",
-      "value": "<PREFECT_API_KEY>"
-    },
-    {
-      "key": "deployment_id",
-      "value": ""
-    },
-    {
-      "key": "flow_run_id",
-      "value": ""
-    }
-  ],
   "item": [
     {
       "name": "1. Flow details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -37,6 +34,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flows\": {\n    \"name\": {\n      \"any_\": [\n        \"hotel-cancellation-dataops-pipeline\"\n      ]\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/flows/filter",
           "host": [
@@ -46,32 +52,25 @@
             "flows",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"flows\": {\n    \"name\": {\n      \"any_\": [\n        \"hotel-cancellation-dataops-pipeline\"\n      ]\n    }\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "2. Deployment details (schedule)",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
-              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+              "pm.collectionVariables.set('deployment_id', pm.response.json().id); pm.test('Interval is 120 s', () => pm.expect(pm.response.json().schedules[0].schedule.interval).to.eql(120));"
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "2. Deployment details (schedule)",
+      ],
       "request": {
         "method": "GET",
         "header": [
@@ -97,22 +96,23 @@
           ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "3. Recent flow runs",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-              "pm.collectionVariables.set('deployment_id', pm.response.json().id); pm.test('Interval is 120 s', () => pm.expect(pm.response.json().schedules[0].schedule.interval).to.eql(120));"
-            ]
+              "if (pm.response.json().length) pm.collectionVariables.set('flow_run_id', pm.response.json()[0].id);"
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "3. Recent flow runs",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -125,6 +125,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\",\n          \"FAILED\",\n          \"CRASHED\",\n          \"RUNNING\"\n        ]\n      }\n    }\n  },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/flow_runs/filter",
           "host": [
@@ -134,33 +143,24 @@
             "flow_runs",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\",\n          \"FAILED\",\n          \"CRASHED\",\n          \"RUNNING\"\n        ]\n      }\n    }\n  },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 5\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "4. Task runs of latest run",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
-              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-              "if (pm.response.json().length) pm.collectionVariables.set('flow_run_id', pm.response.json()[0].id);"
-            ]
+              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "4. Task runs of latest run",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -173,6 +173,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flow_runs\": {\n    \"id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"EXPECTED_START_TIME_ASC\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/task_runs/filter",
           "host": [
@@ -182,32 +191,24 @@
             "task_runs",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"flow_runs\": {\n    \"id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"EXPECTED_START_TIME_ASC\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "5. Logs of latest run",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "5. Logs of latest run",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -220,6 +221,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"logs\": {\n    \"flow_run_id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 200\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/logs/filter",
           "host": [
@@ -229,32 +239,24 @@
             "logs",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"logs\": {\n    \"flow_run_id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 200\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "6. Artifacts (EDA results)",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "6. Artifacts (EDA results)",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -267,6 +269,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"artifacts\": {\n    \"key\": {\n      \"like_\": \"hotel-\"\n    }\n  },\n  \"sort\": \"CREATED_DESC\",\n  \"limit\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/artifacts/filter",
           "host": [
@@ -276,32 +287,24 @@
             "artifacts",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"artifacts\": {\n    \"key\": {\n      \"like_\": \"hotel-\"\n    }\n  },\n  \"sort\": \"CREATED_DESC\",\n  \"limit\": 20\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "7. Count completed runs",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "7. Count completed runs",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -314,6 +317,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/flow_runs/count",
           "host": [
@@ -323,32 +335,24 @@
             "flow_runs",
             "count"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "8. Trigger ad-hoc run",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('HTTP status is 201', () => pm.response.to.have.status(201));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "8. Trigger ad-hoc run",
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -361,6 +365,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"parameters\": {\n    \"source\": \"auto\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/deployments/{{deployment_id}}/create_flow_run",
           "host": [
@@ -371,32 +384,24 @@
             "{{deployment_id}}",
             "create_flow_run"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"parameters\": {\n    \"source\": \"auto\"\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
+      "response": []
+    },
+    {
+      "name": "9. Negative test - unknown deployment",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP status is 201', () => pm.response.to.have.status(201));",
+              "pm.test('HTTP status is 404', () => pm.response.to.have.status(404));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "9. Negative test - unknown deployment",
+      ],
       "request": {
         "method": "GET",
         "header": [
@@ -422,33 +427,43 @@
           ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "10. Negative test - bad API key (Prefect Cloud only)",
       "event": [
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('HTTP status is 401', () => pm.response.to.have.status(401));",
               "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
+            ],
+            "type": "text/javascript"
           }
         }
-      ]
-    },
-    {
-      "name": "10. Negative test - bad API key (Prefect Cloud only)",
+      ],
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Authorization",
-            "value": "Bearer invalid-key"
+            "value": "{{bearer_token_0vnt}}"
           },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{api_url}}/flows/filter",
           "host": [
@@ -458,29 +473,31 @@
             "flows",
             "filter"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         }
       },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('HTTP status is 401', () => pm.response.to.have.status(401));",
-              "pm.test('Response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
-            ]
-          }
-        }
-      ]
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "api_url",
+      "value": "https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>"
+    },
+    {
+      "key": "api_key",
+      "value": "<PREFECT_API_KEY>"
+    },
+    {
+      "key": "deployment_id",
+      "value": ""
+    },
+    {
+      "key": "flow_run_id",
+      "value": ""
+    },
+    {
+      "key": "bearer_token_0vnt",
+      "secret": true
     }
   ]
 }

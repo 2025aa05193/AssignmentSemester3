@@ -16,12 +16,20 @@
     "status": 200,
     "body": [
       {
-        "id": "eaa012c3-101c-4c02-9e01-313200a1ecee",
-        "created": "2026-12-07T04:58:29.872706Z",
-        "updated": "2026-12-07T04:58:29.872729Z",
+        "id": "f7ca612b-13a6-490a-8022-3a17381fb5b0",
+        "created": "2026-12-08T05:16:49.528564Z",
+        "updated": "2026-12-08T05:16:49.528569Z",
         "name": "hotel-cancellation-dataops-pipeline",
         "tags": [],
-        "labels": {}
+        "labels": {},
+        "created_by": {
+          "id": "378071e3-7ba2-4ad1-8915-446409c804c6",
+          "type": "USER",
+          "display_value": "theta498-townes"
+        },
+        "updated_by": null,
+        "archived": false,
+        "archived_at": null
       }
     ]
   }

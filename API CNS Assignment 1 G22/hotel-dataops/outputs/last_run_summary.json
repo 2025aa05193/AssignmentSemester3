@@ -1,6 +1,6 @@
 {
-  "run_finished_utc": "2026-12-08T05:27:38+00:00",
-  "duration_seconds": 110.52,
+  "run_finished_utc": "2026-12-08T05:51:05+00:00",
+  "duration_seconds": 434.49,
   "rows_raw": 119390,
   "rows_clean": 119209,
   "columns_encoded": 99,
