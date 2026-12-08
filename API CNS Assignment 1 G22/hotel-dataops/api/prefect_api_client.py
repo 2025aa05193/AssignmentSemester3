@@ -92,7 +92,11 @@ def main():
     args = parser.parse_args()
 
     context = ApiContext()
-    print(f"Prefect API: {context.BaseUrl}\n")
+    print(f"Prefect API: {context.BaseUrl}")
+    if "api.prefect.cloud" in context.BaseUrl:
+        print("Target     : Prefect Cloud\n")
+    else:
+        print("Target     : local Prefect server - run 'prefect cloud login' first to use Prefect Cloud\n")
     print("Calling APIs:")
 
     commands = [

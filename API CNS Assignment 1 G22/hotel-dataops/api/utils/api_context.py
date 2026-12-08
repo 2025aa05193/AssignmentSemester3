@@ -1,5 +1,4 @@
 import os
-import subprocess
 
 import requests
 
@@ -40,17 +39,18 @@ class ApiContext:
     def get_prefect_setting(self, name):
         """
         Read setting from environment, otherwise from the active Prefect profile
-        (filled by 'prefect cloud login')
+        (filled by 'prefect cloud login'), using Prefect's own settings module
         """
         value = os.getenv(name)
         if value:
             return value
         try:
-            output = subprocess.run(["prefect", "config", "view", "--show-secrets"],
-                                    capture_output=True, text=True, timeout=30).stdout
-            for line in output.splitlines():
-                if line.startswith(f"{name}="):
-                    return line.split("=", 1)[1].split(" (from")[0].strip().strip("'\"")
+            from prefect.settings import get_current_settings
+            settings = get_current_settings()
+            if name == "PREFECT_API_URL" and settings.api.url:
+                return str(settings.api.url)
+            if name == "PREFECT_API_KEY" and settings.api.key is not None:
+                return settings.api.key.get_secret_value()
         except Exception as ex:
             self.write_log(f"Could not read Prefect profile :: {ex}")
         return None
