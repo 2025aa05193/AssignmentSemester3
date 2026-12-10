@@ -1,0 +1,63 @@
+text,intent
+can you export this as a spreadsheet,export_report
+export it please,export_report
+i want to download the outstanding list,export_report
+"all done, thanks",goodbye
+catch you later,goodbye
+"thank you, bye",goodbye
+good evening,greet
+hello there,greet
+hiya,greet
+namaste,greet
+can you help me,help
+list what you can do,help
+what are you able to help with,help
+INV-1001 - paid or not?,invoice_status
+check payment status for inv 1012,invoice_status
+check payment status for invoice 1020,invoice_status
+has invoice INV-1001 been paid yet,invoice_status
+has invoice inv 1012 been paid yet,invoice_status
+inv 1012 - paid or not?,invoice_status
+is anything left to pay on INV-1001,invoice_status
+is anything left to pay on INV1015,invoice_status
+where are we on inv 1012,invoice_status
+where are we on inv-1009,invoice_status
+PAY5005 settles INV-1027,manual_match
+PAY5005 settles inv-1009,manual_match
+please link payment pay 5010 to invoice inv-1009,manual_match
+please link payment payment 5017 to invoice INV-1001,manual_match
+record PAY-5004 against invoice 1020,manual_match
+record PAY5005 against inv 1012,manual_match
+recommend a movie,out_of_scope
+what time is it in london,out_of_scope
+who is the prime minister,out_of_scope
+give me the unpaid total as of 30/11/2026,outstanding_balance
+give me the unpaid total as of 31 Oct 2026,outstanding_balance
+how much money do we still owe Initrode,outstanding_balance
+how much money do we still owe Stark Packaging,outstanding_balance
+total pending across vendors,outstanding_balance
+what's the open amount for Globex,outstanding_balance
+anything overdue for Initrode,overdue_invoices
+anything overdue for Umbrella,overdue_invoices
+list everything that is overdue,overdue_invoices
+show late payments due as of 31 Oct 2026,overdue_invoices
+show late payments due as of today,overdue_invoices
+which Acme invoices are past due,overdue_invoices
+which Stark Packaging invoices are past due,overdue_invoices
+kick off reconciliation for every vendor,reconcile
+match all payments against invoices for Globex,reconcile
+match all payments against invoices for Initrode,reconcile
+please reconcile the Globex ledger,reconcile
+please reconcile the Stark Packaging ledger,reconcile
+reconcile Acme till today,reconcile
+reconcile Initech till 15 November,reconcile
+anything ambiguous i should look at,review_queue
+show matches that need a decision,review_queue
+what is waiting for my decision,review_queue
+any duplicate or extra payments for Globex,unmatched_payments
+are there payments we couldn't link,unmatched_payments
+show payments with no matching invoice,unmatched_payments
+erase PAY-5004 from records,unsupported_action
+mark INV-1004 as settled anyway,unsupported_action
+mark inv 1012 as settled anyway,unsupported_action
+please pay invoice 1020 for me,unsupported_action

@@ -1,0 +1,26 @@
+text,invoice_id,payment_id,vendor,date
+is INV-1012 paid,INV-1012,,,
+check inv 1003 please,INV-1003,,,
+status of invoice #1027,INV-1027,,,
+has INV1015 been settled,INV-1015,,,
+PAY-5004 is for INV-1007,INV-1007,PAY-5004,,
+link payment 5005 to invoice 1008,INV-1008,PAY-5005,,
+what do we owe Acme as of 31 Oct 2026,,,V001,2026-10-31
+outstanding for globex logistics on 2026-11-15,,,V002,2026-11-15
+overdue for initech as of 30/11/2026,,,V003,2026-11-30
+reconcile Initrode till end of last month,,,V004,2026-10-31
+balance with umbrela,,,V005,
+stark packaging overdue as of october 20,,,V006,2026-10-20
+reconcile all vendors,,,*,
+how much is outstanding overall today,,,*,2026-11-30
+sorry I meant Globex,,,V002,
+not INV-1002 but INV-1003,INV-1003,,,
+use 15 November instead,,,,2026-11-15
+show unmatched payments for Stark,,,V006,
+is anything left on invoice 1020 for Umbrella,INV-1020,,V005,
+match pmt 5012 with inv-1019,INV-1019,PAY-5012,,
+what is overdue,,,,
+any late bills from acme supplies end of september,,,V001,2026-09-30
+reconcile initech software as of 2026-10-15,,,V003,2026-10-15
+export the globex report,,,V002,
+tell me a joke,,,,
