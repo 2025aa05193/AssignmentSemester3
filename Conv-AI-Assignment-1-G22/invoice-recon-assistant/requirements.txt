@@ -1,6 +1,6 @@
-# Tested with Python 3.13 (works on Python >= 3.10)
+# Tested with Python 3.13 (needs Python 3.11 or later)
 scikit-learn==1.9.1
 numpy==2.5.3
 pandas==3.0.5
-streamlit==1.68.0
+streamlit==1.58.0   # 1.66+ listens on IPv6 (:::8501), which does not load on Streamlit Community Cloud
 pytest==9.1.1
