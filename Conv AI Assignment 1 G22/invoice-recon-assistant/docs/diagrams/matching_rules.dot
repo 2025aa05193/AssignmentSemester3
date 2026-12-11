@@ -1,0 +1,16 @@
+digraph M {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.3;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="Helvetica", fontsize=10, color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  label="Figure 3. Matching rules applied to each payment (earliest first)"; labelloc=b; fontsize=12;
+  p [label="payment\n(date <= as-of)", shape=oval, fillcolor="#eeeeee"];
+  o [label="user override?", shape=diamond]; r [label="reference quotes\nsame-vendor INV id?", shape=diamond];
+  s [label="open invoices with\nequal amount (±₹1)", shape=diamond]; c [label="2-3 open invoices\nsumming to amount", shape=diamond];
+  uo [label="user_confirmed / user_rejected", fillcolor="#e8f5ee"];
+  ref [label="reference | reference_partial |\nduplicate_payment", fillcolor="#e8f5ee"];
+  av [label="amount_vendor (0.9)", fillcolor="#e8f5ee"]; am [label="ambiguous -> ask user", fillcolor="#fff4e0"];
+  co [label="combined -> confirm with user", fillcolor="#fff4e0"]; un [label="unmatched -> flag", fillcolor="#fdecea"];
+  p -> o; o -> uo [label="yes"]; o -> r [label="no"]; r -> ref [label="yes"]; r -> s [label="no"];
+  s -> av [label="exactly 1"]; s -> am [label="2+"]; s -> c [label="0"];
+  c -> co [label="exactly 1 set"]; c -> am [label="2+ sets"]; c -> un [label="none"];
+}

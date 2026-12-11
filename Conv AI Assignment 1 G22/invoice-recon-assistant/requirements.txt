@@ -1,0 +1,6 @@
+# Tested with Python 3.13 (works on Python >= 3.10)
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+streamlit==1.68.0
+pytest==9.1.1

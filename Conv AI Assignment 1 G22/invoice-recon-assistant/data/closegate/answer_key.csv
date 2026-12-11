@@ -1,0 +1,11 @@
+payment_id,expected_invoices,expected_rule,source_gl_entry,notes
+PAY-5006,INV-1003,reference,GL-2025-04-0001,Straightforward exact match
+PAY-5071,INV-1060+INV-1061,combined_needs_confirmation,GL-2025-04-BATCH-001,"Batch settlement, multiple sub-ledger entries"
+PAY-5072,INV-1063,reference_fuzzy,GL-2025-04-0002,"Amount differs within tolerance, likely bank fee"
+PAY-5024,INV-1021,reference_fuzzy,GL-2025-04-0003,"Amount differs within tolerance, likely bank fee"
+PAY-5079,INV-1068,reference,GL-2025-04-0004,Exact amount and reference match
+PAY-5011,INV-1008,reference_fuzzy,GL-2025-04-0005,"Amount differs within tolerance, likely bank fee"
+PAY-5077,,unmatched,GL-2025-04-0006,No matching subledger entry found
+PAY-5040,,unmatched,GL-2025-04-0007,No matching subledger entry found
+PAY-5075,,unmatched,GL-2025-04-0008,No matching subledger entry found
+PAY-5037,INV-1031,reference,GL-2025-04-0009,Exact amount and reference match

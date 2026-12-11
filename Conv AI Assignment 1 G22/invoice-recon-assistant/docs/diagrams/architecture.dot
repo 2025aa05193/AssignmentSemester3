@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=LR; compound=true; fontname="Helvetica"; nodesep=0.35; ranksep=0.5;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  label="Figure 1. High-level architecture and user-to-response pipeline (numbers = order of calls in one turn)"; labelloc=b; fontsize=12;
+
+  user [label="AP clerk /\nfinance analyst", shape=oval, fillcolor="#eeeeee"];
+  subgraph cluster_ui { label="Interfaces  (Member 4)"; style="rounded"; color="#888888";
+    ui [label="Streamlit chat UI\napp.py"]; cli [label="CLI\napp/cli.py"]; }
+  assistant [label="Assistant facade\napp/assistant.py\nhandle(session_id, text) -> Reply", fillcolor="#fff4e0"];
+  subgraph cluster_nlu { label="NLU  (Member 1)"; style="rounded"; color="#3b7dd8";
+    pre [label="Preprocess\nclean, gibberish check"]; ent [label="Entity extraction\nids, vendor (fuzzy), dates,\namounts, options, negation"];
+    intent [label="Hybrid intent classifier\nrules -> TF-IDF + LogReg\n-> optional LLM fallback"]; }
+  subgraph cluster_dm { label="Dialogue manager  (Member 2)"; style="rounded"; color="#2e9e6b";
+    dm [label="Policy\npending question -> correction ->\nfollow-up -> task + slot check"]; state [label="DialogueState\nslots, pending, overrides,\nslot history, decisions", shape=note]; }
+  subgraph cluster_rec { label="Reconciliation engine  (Member 3)"; style="rounded"; color="#c0504d";
+    svc [label="ReconciliationService\nstatus, balances, issues,\nvalidation, CSV export"]; match [label="Matcher\nreference -> amount+vendor ->\ncombined -> unmatched"]; repo [label="Repository\nvalidated CSV loader"]; }
+  nlg [label="Response generator\napp/responses.py\ntemplates, ₹ formatting"];
+  db [label="SQLite\nsessions, turns,\ndecisions (audit)", shape=cylinder, fillcolor="#eeeeee"];
+  csv [label="Synthetic CSV data\nvendors, invoices,\npayments, answer key", shape=cylinder, fillcolor="#eeeeee"];
+  llm [label="LLM API (optional)\nOpenAI / Ollama", style="rounded,dashed", fillcolor="#ffffff"];
+  out [label="CSV export\noutput/", shape=folder, fillcolor="#eeeeee"];
+
+  user -> ui [label="message"]; user -> cli [style=dashed];
+  ui -> assistant; cli -> assistant;
+  assistant -> db [label="1 load state", dir=both];
+  assistant -> pre [label="2 parse"]; pre -> ent -> intent;
+  intent -> llm [label="low confidence only", style=dashed];
+  assistant -> dm [label="3 NLUResult + state"]; dm -> state [dir=both];
+  dm -> svc [label="4 query / validate"]; svc -> match -> repo -> csv; svc -> out [style=dashed, label="export"];
+  assistant -> nlg [label="5 acts -> Markdown reply"];
+  assistant -> db [label="6 save state, turn, decisions"];
+}

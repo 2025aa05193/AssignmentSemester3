@@ -1,0 +1,80 @@
+tests/test_app.py::test_inr_formatting PASSED
+tests/test_app.py::test_state_survives_restart PASSED
+tests/test_app.py::test_decisions_are_audited PASSED
+tests/test_app.py::test_turns_are_logged PASSED
+tests/test_closegate.py::test_full_derived_key_is_matched PASSED
+tests/test_closegate.py::test_benchmark_labels_except_known_label_error PASSED
+tests/test_closegate.py::test_one_currency_per_vendor_and_no_mixed_totals PASSED
+tests/test_closegate.py::test_chat_on_public_data PASSED
+tests/test_dialogue.py::test_missing_slot_is_asked_then_resumed PASSED
+tests/test_dialogue.py::test_context_vendor_carried_to_next_question PASSED
+tests/test_dialogue.py::test_followup_ellipsis_reuses_last_intent PASSED
+tests/test_dialogue.py::test_vendor_correction_reruns_last_task PASSED
+tests/test_dialogue.py::test_date_correction PASSED
+tests/test_dialogue.py::test_choose_and_confirm_flow_updates_balances PASSED
+tests/test_dialogue.py::test_match_decision_can_be_corrected PASSED
+tests/test_dialogue.py::test_invalid_option_keeps_question_open PASSED
+tests/test_dialogue.py::test_cancel_drops_pending_question PASSED
+tests/test_dialogue.py::test_give_up_after_two_failed_answers PASSED
+tests/test_dialogue.py::test_state_round_trips_through_json PASSED
+tests/test_matching.py::test_engine_matches_answer_key PASSED
+tests/test_matching.py::test_reference_parsing[INV-1001 stationery-ids0] PASSED
+tests/test_matching.py::test_reference_parsing[INV1011 licence-ids1] PASSED
+tests/test_matching.py::test_reference_parsing[inv 1012 retainer-ids2] PASSED
+tests/test_matching.py::test_reference_parsing[Housekeeping-ids3] PASSED
+tests/test_matching.py::test_part_payment_and_tolerance PASSED
+tests/test_matching.py::test_duplicate_payment_flagged PASSED
+tests/test_matching.py::test_overrides_resolve_ambiguity PASSED
+tests/test_matching.py::test_as_of_date_limits_payments PASSED
+tests/test_matching.py::test_manual_match_validation[PAY-9999-invs0-unknown_payment] PASSED
+tests/test_matching.py::test_manual_match_validation[PAY-5010-invs1-unknown_invoice] PASSED
+tests/test_matching.py::test_manual_match_validation[PAY-5010-invs2-vendor_mismatch] PASSED
+tests/test_matching.py::test_manual_match_validation[PAY-5017-invs3-invoice_already_settled] PASSED
+tests/test_matching.py::test_totals_are_consistent PASSED
+tests/test_negative.py::test_unknown_invoice PASSED
+tests/test_negative.py::test_invalid_calendar_date PASSED
+tests/test_negative.py::test_unsafe_write_request_is_refused PASSED
+tests/test_negative.py::test_gibberish_and_out_of_scope PASSED
+tests/test_negative.py::test_cross_vendor_manual_match_rejected PASSED
+tests/test_negative.py::test_allocating_to_settled_invoice_rejected PASSED
+tests/test_negative.py::test_empty_and_very_long_input PASSED
+tests/test_negative.py::test_yes_without_question PASSED
+tests/test_negative.py::test_internal_error_is_contained PASSED
+tests/test_nlu.py::test_invoice_id_normalisation[is INV-1012 paid-INV-1012] PASSED
+tests/test_nlu.py::test_invoice_id_normalisation[inv 1012-INV-1012] PASSED
+tests/test_nlu.py::test_invoice_id_normalisation[INV1012?-INV-1012] PASSED
+tests/test_nlu.py::test_invoice_id_normalisation[invoice #1012-INV-1012] PASSED
+tests/test_nlu.py::test_invoice_id_normalisation[invoice no. 1012-INV-1012] PASSED
+tests/test_nlu.py::test_payment_id_and_no_false_amount PASSED
+tests/test_nlu.py::test_negated_value_is_not_preferred PASSED
+tests/test_nlu.py::test_dates[as of 31 Oct 2026-expected0] PASSED
+tests/test_nlu.py::test_dates[2026-10-31-expected1] PASSED
+tests/test_nlu.py::test_dates[30/11/2026-expected2] PASSED
+tests/test_nlu.py::test_dates[october 15-expected3] PASSED
+tests/test_nlu.py::test_dates[end of last month-expected4] PASSED
+tests/test_nlu.py::test_dates[end of september-expected5] PASSED
+tests/test_nlu.py::test_dates[today-expected6] PASSED
+tests/test_nlu.py::test_invalid_date_is_reported PASSED
+tests/test_nlu.py::test_amounts PASSED
+tests/test_nlu.py::test_vendor_fuzzy_match[reconcile globex-V002] PASSED
+tests/test_nlu.py::test_vendor_fuzzy_match[owe Umbrela?-V005] PASSED
+tests/test_nlu.py::test_vendor_fuzzy_match[Stark Packaging balance-V006] PASSED
+tests/test_nlu.py::test_vendor_fuzzy_match[for all vendors-*] PASSED
+tests/test_nlu.py::test_vendor_ambiguity_detected PASSED
+tests/test_nlu.py::test_intents[yes-affirm] PASSED
+tests/test_nlu.py::test_intents[no thanks-deny] PASSED
+tests/test_nlu.py::test_intents[option 2-choose_option] PASSED
+tests/test_nlu.py::test_intents[the second one-choose_option] PASSED
+tests/test_nlu.py::test_intents[sorry, I meant Initrode-correction] PASSED
+tests/test_nlu.py::test_intents[and for Stark?-followup] PASSED
+tests/test_nlu.py::test_intents[cancel-cancel] PASSED
+tests/test_nlu.py::test_intents[mark all invoices as paid-unsupported_action] PASSED
+tests/test_nlu.py::test_intents[is inv 1012 paid?-invoice_status] PASSED
+tests/test_nlu.py::test_intents[reconcile globex-reconcile] PASSED
+tests/test_nlu.py::test_intents[outstnading balnce for acme-outstanding_balance] PASSED
+tests/test_nlu.py::test_heldout_intent_accuracy PASSED
+tests/test_scenarios.py::test_uc1_invoice_status_with_missing_id PASSED
+tests/test_scenarios.py::test_uc2_reconcile_vendor_and_carry_context PASSED
+tests/test_scenarios.py::test_uc3_resolve_ambiguous_matches PASSED
+tests/test_scenarios.py::test_uc4_outstanding_report_and_export PASSED
+tests/test_scenarios.py::test_uc5_user_corrections PASSED

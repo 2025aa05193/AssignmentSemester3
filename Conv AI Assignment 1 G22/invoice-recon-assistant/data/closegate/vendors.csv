@@ -1,0 +1,13 @@
+vendor_id,name,aliases
+V001,Bank A (EUR),bank|bank eur
+V002,Bank A (USD),bank|bank usd
+V003,Custody Provider A (EUR),custody|custody eur|custody provider|custody provider eur|provider|provider eur
+V004,Custody Provider A (USD),custody|custody provider|custody provider usd|custody usd|provider|provider usd
+V005,Customer Settlement,customer settlement|customer settlement usd|settlement|settlement usd
+V006,Internal Transfer (EUR),internal transfer|internal transfer eur
+V007,Internal Transfer (USD),internal transfer|internal transfer usd
+V008,Payments Processor A (EUR),payments processor|payments processor eur|processor|processor eur
+V009,Payments Processor A (USD),payments processor|payments processor usd|processor|processor usd
+V010,Signature Bank (EUR),signature|signature bank|signature bank eur|signature eur
+V011,Signature Bank (USD),signature|signature bank|signature bank usd|signature usd
+V012,Vendor Payment,vendor payment|vendor payment usd

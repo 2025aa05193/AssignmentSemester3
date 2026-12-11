@@ -1,0 +1,37 @@
+{
+  "startup_ms": 682.1,
+  "runs": [
+    {
+      "rep": 1,
+      "turns": 35,
+      "p50_ms": 7.85,
+      "p95_ms": 12.95,
+      "max_ms": 53.12,
+      "mean_ms": 9.93
+    },
+    {
+      "rep": 2,
+      "turns": 35,
+      "p50_ms": 8.54,
+      "p95_ms": 13.83,
+      "max_ms": 23.01,
+      "mean_ms": 8.09
+    },
+    {
+      "rep": 3,
+      "turns": 35,
+      "p50_ms": 6.77,
+      "p95_ms": 12.62,
+      "max_ms": 55.71,
+      "mean_ms": 8.53
+    }
+  ],
+  "p95_ms_mean_over_reps": 13.13,
+  "environment": {
+    "python": "3.14.0",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 69 Stepping 1, GenuineIntel",
+    "scikit_learn": "1.9.1",
+    "llm_provider": "none"
+  }
+}

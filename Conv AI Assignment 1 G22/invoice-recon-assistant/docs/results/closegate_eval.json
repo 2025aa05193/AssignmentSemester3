@@ -1,0 +1,66 @@
+{
+  "as_of": "2025-04-30",
+  "tolerance": 5.0,
+  "labelled": {
+    "n": 10,
+    "correct": 9,
+    "accuracy": 0.9,
+    "per_rule": {
+      "reference": {
+        "correct": 3,
+        "total": 3
+      },
+      "combined_needs_confirmation": {
+        "correct": 0,
+        "total": 1
+      },
+      "reference_fuzzy": {
+        "correct": 3,
+        "total": 3
+      },
+      "unmatched": {
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "mismatches": [
+      {
+        "payment": "PAY-5071",
+        "source": "GL-2025-04-BATCH-001",
+        "expected": "combined_needs_confirmation INV-1060+INV-1061",
+        "engine": "combined_needs_confirmation INV-1060+INV-1061+INV-1062",
+        "notes": "Batch settlement, multiple sub-ledger entries"
+      }
+    ]
+  },
+  "derived": {
+    "n": 83,
+    "correct": 83,
+    "accuracy": 1.0,
+    "per_rule": {
+      "unmatched": {
+        "correct": 17,
+        "total": 17
+      },
+      "reference": {
+        "correct": 47,
+        "total": 47
+      },
+      "reference_fuzzy": {
+        "correct": 16,
+        "total": 16
+      },
+      "combined_needs_confirmation": {
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "mismatches": []
+  },
+  "engine_rule_counts": {
+    "unmatched": 17,
+    "reference": 47,
+    "reference_fuzzy": 16,
+    "combined_needs_confirmation": 3
+  }
+}

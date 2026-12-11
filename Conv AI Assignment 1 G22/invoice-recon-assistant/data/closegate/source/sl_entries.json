@@ -1,0 +1,702 @@
+[
+  {
+    "entry_id": "SL-2025-04-0001",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 21196.16,
+    "currency": "EUR",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20001",
+    "timestamp": "2025-04-04T03:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0002",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 26106.79,
+    "currency": "EUR",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20002",
+    "timestamp": "2025-04-24T14:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0003",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 38836.46,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20003",
+    "timestamp": "2025-04-09T20:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0004",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 24135.12,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20004",
+    "timestamp": "2025-04-27T01:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0005",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 87177.98,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20005",
+    "timestamp": "2025-04-05T02:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0009",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 55413.12,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20009",
+    "timestamp": "2025-04-12T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0010",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 74018.38,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20010",
+    "timestamp": "2025-04-16T14:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0012",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 51919.58,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20012",
+    "timestamp": "2025-04-23T18:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0014",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 37039.32,
+    "currency": "EUR",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20014",
+    "timestamp": "2025-04-11T17:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0015",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 90556.26,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20015",
+    "timestamp": "2025-04-11T19:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0016",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 8439.78,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20016",
+    "timestamp": "2025-04-05T00:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0017",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 64717.06,
+    "currency": "USD",
+    "counterparty": "Vendor Payment",
+    "reference": "REF-20017",
+    "timestamp": "2025-04-24T20:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0019",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 25077.17,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20019",
+    "timestamp": "2025-04-18T02:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0021",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 56134.97,
+    "currency": "EUR",
+    "counterparty": "Bank A",
+    "reference": "REF-20021",
+    "timestamp": "2025-04-17T08:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0022",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 40340.3,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20022",
+    "timestamp": "2025-04-11T04:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0023",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 5241.64,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20023",
+    "timestamp": "2025-04-12T22:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0024",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 76737.61,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20024",
+    "timestamp": "2025-04-19T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0025",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 98794.52,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20025",
+    "timestamp": "2025-04-27T15:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0026",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 78744.37,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20026",
+    "timestamp": "2025-04-16T02:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0027",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 39933.7,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20027",
+    "timestamp": "2025-04-23T20:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0029",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 93461.07,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20029",
+    "timestamp": "2025-04-10T01:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0030",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 58596.21,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20030",
+    "timestamp": "2025-04-23T02:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0031",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 63329.99,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20031",
+    "timestamp": "2025-04-10T08:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0032",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 63295.02,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20032",
+    "timestamp": "2025-04-14T22:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0033",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 18050.11,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20033",
+    "timestamp": "2025-04-17T12:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0036",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 4585.64,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20036",
+    "timestamp": "2025-04-14T07:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0037",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 8538.98,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20037",
+    "timestamp": "2025-04-20T19:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0038",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 98700.57,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20038",
+    "timestamp": "2025-04-06T06:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0039",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 20519.85,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20039",
+    "timestamp": "2025-04-14T02:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0040",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 92632.89,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20040",
+    "timestamp": "2025-04-21T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0041",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 3422.8,
+    "currency": "USD",
+    "counterparty": "Signature Bank",
+    "reference": "REF-20041",
+    "timestamp": "2025-04-18T11:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0043",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 4957.55,
+    "currency": "EUR",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20043",
+    "timestamp": "2025-04-14T05:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0044",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 29609.94,
+    "currency": "EUR",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20044",
+    "timestamp": "2025-04-20T02:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0045",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 31431.08,
+    "currency": "USD",
+    "counterparty": "Vendor Payment",
+    "reference": "REF-20045",
+    "timestamp": "2025-04-13T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0046",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 44545.24,
+    "currency": "USD",
+    "counterparty": "Signature Bank",
+    "reference": "REF-20046",
+    "timestamp": "2025-04-04T20:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0047",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 26059.78,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20047",
+    "timestamp": "2025-04-10T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0048",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 11389.07,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20048",
+    "timestamp": "2025-04-15T05:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0049",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 68579.27,
+    "currency": "EUR",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20049",
+    "timestamp": "2025-04-26T18:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0051",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 24086.11,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20051",
+    "timestamp": "2025-04-06T19:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0052",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 71092.78,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20052",
+    "timestamp": "2025-04-05T19:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0053",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 35480.25,
+    "currency": "USD",
+    "counterparty": "Vendor Payment",
+    "reference": "REF-20053",
+    "timestamp": "2025-04-17T16:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0054",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 43369.72,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20054",
+    "timestamp": "2025-04-15T09:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0055",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 15668.36,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20055",
+    "timestamp": "2025-04-21T16:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0056",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 9223.65,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20056",
+    "timestamp": "2025-04-21T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0057",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 6225.39,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20057",
+    "timestamp": "2025-04-17T17:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0058",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 27158.97,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20058",
+    "timestamp": "2025-04-24T18:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0059",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 87039.24,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20059",
+    "timestamp": "2025-04-12T03:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0061",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 37988.26,
+    "currency": "USD",
+    "counterparty": "Vendor Payment",
+    "reference": "REF-20061",
+    "timestamp": "2025-04-06T07:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0063",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 52108.38,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20063",
+    "timestamp": "2025-04-26T00:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0064",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 43042.94,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20064",
+    "timestamp": "2025-04-20T16:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0065",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 95787.8,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20065",
+    "timestamp": "2025-04-03T11:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0066",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 50439.94,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20066",
+    "timestamp": "2025-04-05T06:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0067",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 97292.26,
+    "currency": "EUR",
+    "counterparty": "Signature Bank",
+    "reference": "REF-20067",
+    "timestamp": "2025-04-04T15:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0068",
+    "account_code": "1020",
+    "account_name": "Operating Account - EUR",
+    "amount": 39385.96,
+    "currency": "EUR",
+    "counterparty": "Signature Bank",
+    "reference": "REF-20068",
+    "timestamp": "2025-04-06T11:22:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0069",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 47135.56,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20069",
+    "timestamp": "2025-04-07T05:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0070",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 49514.68,
+    "currency": "USD",
+    "counterparty": "Bank A",
+    "reference": "REF-20070",
+    "timestamp": "2025-04-28T21:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0071",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 62911.58,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20071",
+    "timestamp": "2025-04-02T23:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0073",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 50904.61,
+    "currency": "USD",
+    "counterparty": "Custody Provider A",
+    "reference": "REF-20073",
+    "timestamp": "2025-04-04T09:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0075",
+    "account_code": "2010",
+    "account_name": "Accounts Payable",
+    "amount": 43963.36,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-20075",
+    "timestamp": "2025-04-07T09:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0076",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 23705.61,
+    "currency": "USD",
+    "counterparty": "Vendor Payment",
+    "reference": "REF-20076",
+    "timestamp": "2025-04-11T06:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0077",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 84996.04,
+    "currency": "USD",
+    "counterparty": "Internal Transfer",
+    "reference": "REF-20077",
+    "timestamp": "2025-04-22T10:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0078",
+    "account_code": "1030",
+    "account_name": "Customer Funds (Settlement)",
+    "amount": 91847.81,
+    "currency": "USD",
+    "counterparty": "Signature Bank",
+    "reference": "REF-20078",
+    "timestamp": "2025-04-10T14:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-0080",
+    "account_code": "3010",
+    "account_name": "Revenue - Trading Fees",
+    "amount": 70116.49,
+    "currency": "USD",
+    "counterparty": "Payments Processor A",
+    "reference": "REF-20080",
+    "timestamp": "2025-04-22T15:17:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-001-1",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 9180.58,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-001-PART1",
+    "timestamp": "2025-04-24T10:01:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-001-2",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 11125.05,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-001-PART2",
+    "timestamp": "2025-04-24T10:02:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-001-3",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 31762.03,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-001-PART3",
+    "timestamp": "2025-04-24T10:03:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-002-1",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 8957.81,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-002-PART1",
+    "timestamp": "2025-04-06T10:01:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-002-2",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 15930.79,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-002-PART2",
+    "timestamp": "2025-04-06T10:02:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-003-1",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 13580.96,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-003-PART1",
+    "timestamp": "2025-04-09T10:01:00Z"
+  },
+  {
+    "entry_id": "SL-2025-04-BATCH-003-2",
+    "account_code": "1010",
+    "account_name": "Operating Account - USD",
+    "amount": 12636.48,
+    "currency": "USD",
+    "counterparty": "Customer Settlement",
+    "reference": "REF-BATCH-003-PART2",
+    "timestamp": "2025-04-09T10:02:00Z"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "gl_entry_id": "GL-2025-04-0001",
+    "expected_match_type": "exact_match",
+    "expected_sl_entry_id": "SL-2025-04-0001",
+    "notes": "Straightforward exact match"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-BATCH-001",
+    "expected_match_type": "multi_to_one",
+    "expected_sl_entry_ids": [
+      "SL-2025-04-BATCH-001-1",
+      "SL-2025-04-BATCH-001-2"
+    ],
+    "notes": "Batch settlement, multiple sub-ledger entries"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0001",
+    "expected_match_type": "exact_match",
+    "expected_sl_entry_id": "SL-2025-04-0001",
+    "notes": "Exact amount and reference match"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0002",
+    "expected_match_type": "fuzzy_match",
+    "expected_sl_entry_id": "SL-2025-04-0002",
+    "amount_diff": 0.18,
+    "notes": "Amount differs within tolerance, likely bank fee"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0003",
+    "expected_match_type": "fuzzy_match",
+    "expected_sl_entry_id": "SL-2025-04-0003",
+    "amount_diff": 2.99,
+    "notes": "Amount differs within tolerance, likely bank fee"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0004",
+    "expected_match_type": "exact_match",
+    "expected_sl_entry_id": "SL-2025-04-0004",
+    "notes": "Exact amount and reference match"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0005",
+    "expected_match_type": "fuzzy_match",
+    "expected_sl_entry_id": "SL-2025-04-0005",
+    "amount_diff": 0.48,
+    "notes": "Amount differs within tolerance, likely bank fee"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0006",
+    "expected_match_type": "exception",
+    "expected_sl_entry_id": null,
+    "notes": "No matching subledger entry found"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0007",
+    "expected_match_type": "exception",
+    "expected_sl_entry_id": null,
+    "notes": "No matching subledger entry found"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0008",
+    "expected_match_type": "exception",
+    "expected_sl_entry_id": null,
+    "notes": "No matching subledger entry found"
+  },
+  {
+    "gl_entry_id": "GL-2025-04-0009",
+    "expected_match_type": "exact_match",
+    "expected_sl_entry_id": "SL-2025-04-0009",
+    "notes": "Exact amount and reference match"
+  }
+]

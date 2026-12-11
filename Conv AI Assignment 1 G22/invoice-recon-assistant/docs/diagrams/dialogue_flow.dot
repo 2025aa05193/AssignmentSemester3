@@ -1,0 +1,38 @@
+digraph D {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="Helvetica", fontsize=10, color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  label="Figure 2. Dialogue-manager decision flow for one user turn"; labelloc=b; fontsize=12;
+  start [label="NLUResult (intent, entities)", shape=oval, fillcolor="#eeeeee"];
+  cancel [label="intent = cancel?", shape=diamond];
+  pend [label="pending question?", shape=diamond];
+  pkind [label="answers it?\nslot value / option /\nyes-no / vendor choice", shape=diamond];
+  resolve [label="fill slot or apply match override\n-> re-run task / ask next ambiguity", fillcolor="#e8f5ee"];
+  reask [label="re-ask (attempt+1)\ngive up after 2", fillcolor="#fdecea"];
+  corr [label="correction?", shape=diamond];
+  applycorr [label="replace slot(s), log history,\nre-run last task\n(PAY+INV -> update match)", fillcolor="#e8f5ee"];
+  fol [label="follow-up?\n\"and for Globex?\"", shape=diamond];
+  rerun [label="re-run last task\nwith new slot", fillcolor="#e8f5ee"];
+  low [label="low confidence?", shape=diamond];
+  guess [label="guess from entities\nelse \"not understood\"", fillcolor="#fdecea"];
+  task [label="task intent:\nmerge entities into slots\n(context carry-over)"];
+  valid [label="invalid value?\n(date, vendor unclear)", shape=diamond];
+  err [label="explain error /\nclarify vendor", fillcolor="#fdecea"];
+  miss [label="required slot missing?", shape=diamond];
+  ask [label="ask for slot\nset pending", fillcolor="#fff4e0"];
+  call [label="call ReconciliationService\n(ValidationError -> error act)", fillcolor="#e8f5ee"];
+  amb [label="ambiguities left?", shape=diamond];
+  askamb [label="ask choose / confirm\nset pending", fillcolor="#fff4e0"];
+  acts [label="dialogue acts -> response generator", shape=oval, fillcolor="#eeeeee"];
+
+  start -> cancel; cancel -> acts [label="yes: drop pending"]; cancel -> pend [label="no"];
+  pend -> pkind [label="yes"]; pend -> corr [label="no"];
+  pkind -> resolve [label="yes"]; pkind -> corr [label="new request"]; pkind -> reask [label="no"];
+  resolve -> amb; reask -> acts;
+  corr -> applycorr [label="yes"]; corr -> fol [label="no"]; applycorr -> acts;
+  fol -> rerun [label="yes"]; fol -> low [label="no"]; rerun -> acts;
+  low -> guess [label="yes"]; low -> task [label="no"]; guess -> acts;
+  task -> valid; valid -> err [label="yes"]; valid -> miss [label="no"]; err -> acts;
+  miss -> ask [label="yes"]; miss -> call [label="no"]; ask -> acts;
+  call -> amb; amb -> askamb [label="yes"]; amb -> acts [label="no"]; askamb -> acts;
+}

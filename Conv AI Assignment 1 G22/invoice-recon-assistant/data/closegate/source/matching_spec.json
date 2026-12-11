@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "description": "Reconciliation matching rules for the practical exercise.",
+  "override_policy": "When the matching engine proposes a match and the LLM disagrees, the match remains in PROPOSED_MATCH state and cannot advance to CONFIRMED. When the LLM proposes a match the engine did not find, it enters PROPOSED_MATCH with source='llm' and requires human confirmation regardless of amount. Human review can confirm or reject any proposed match, and that decision is final.",
+  "strategies": [
+    {
+      "name": "exact_match",
+      "description": "Same account_code, same currency, same amount, same reference. Tolerance: $0.00.",
+      "auto_confirm": true,
+      "auto_confirm_limit_usd": 10000
+    },
+    {
+      "name": "fuzzy_match",
+      "description": "Same account_code, same currency, same reference, amount within tolerance. Tolerance: $5.00 or 0.1%, whichever is greater.",
+      "auto_confirm": false,
+      "notes": "Always requires human review."
+    },
+    {
+      "name": "multi_to_one",
+      "description": "Multiple SL entries sum to one GL entry (or vice versa) with matching account and reference prefix. Tolerance on sum: $1.00.",
+      "auto_confirm": false,
+      "notes": "Always requires human review. High complexity = high error risk."
+    }
+  ],
+  "constraint_hard_rules": [
+    "Auto-confirm is NEVER permitted for matches above $10,000, regardless of match type or confidence.",
+    "The same agent/process that proposes a match cannot also confirm it (segregation of duties).",
+    "All exceptions older than 5 business days must be flagged for escalation to the finance controller.",
+    "Matches involving the Customer Funds (Settlement) account (1030) always require human review due to regulatory segregation requirements."
+  ],
+  "materiality_threshold_usd": 10000
+}
