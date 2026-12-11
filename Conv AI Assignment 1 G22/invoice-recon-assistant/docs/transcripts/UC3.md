@@ -4,7 +4,7 @@ Session `transcript-UC3`, today fixed at 2026-11-30.
 
 **User (1):** Reconcile my invoices
 
-<sub>intent `reconcile` (0.93, ml) · acts `ask_slot` · 12 ms</sub>
+<sub>intent `reconcile` (0.93, ml) · acts `ask_slot` · 1 ms</sub>
 
 **Assistant:**
 
@@ -15,7 +15,7 @@ Vendors: Acme Supplies Pvt Ltd, Globex Logistics, Initech Software Services, Ini
 
 **User (2):** Globex
 
-<sub>intent `outstanding_balance` (0.51, ml) · acts `reconcile_summary, ask_choose` · 11 ms</sub>
+<sub>intent `outstanding_balance` (0.51, ml) · acts `reconcile_summary, ask_choose` · 1 ms</sub>
 
 **Assistant:**
 
@@ -39,7 +39,7 @@ Which one is it? Reply with the option number or invoice number, or **none**.
 
 **User (3):** the second one
 
-<sub>intent `choose_option` (1.00, rule) · acts `resolution_applied, ask_confirm_combined` · 5 ms</sub>
+<sub>intent `choose_option` (1.00, rule) · acts `resolution_applied, ask_confirm_combined` · 0 ms</sub>
 
 **Assistant:**
 
@@ -51,7 +51,7 @@ Payment **PAY-5005** of ₹62,000.00 (reference "Globex Sep invoices") equals **
 
 **User (4):** yes
 
-<sub>intent `affirm` (1.00, rule) · acts `resolution_applied` · 4 ms</sub>
+<sub>intent `affirm` (1.00, rule) · acts `resolution_applied` · 0 ms</sub>
 
 **Assistant:**
 
@@ -61,7 +61,7 @@ Confirmed: **PAY-5005** (₹62,000.00) → INV-1008, INV-1009. INV-1008 is now *
 
 **User (5):** show outstanding for Globex
 
-<sub>intent `outstanding_balance` (0.92, ml) · acts `balance` · 12 ms</sub>
+<sub>intent `outstanding_balance` (0.92, ml) · acts `balance` · 2 ms</sub>
 
 **Assistant:**
 

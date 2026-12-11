@@ -1,98 +1,166 @@
-# Invoice Reconciliation Assistant (Conversational AI, Assignment 1, Phase I)
+# Invoice Reconciliation Assistant — Conversational Accounts-Payable Assistant
 
-A task-oriented conversational assistant for accounts-payable staff. It **matches synthetic vendor
-invoices to payments**, **asks the user to resolve ambiguous matches**, and **reports outstanding and overdue
-balances** that can be exported as CSV. Project #22 from Appendix A (Finance).
+Assignment selection: Appendix A, Finance, Project 22 — Invoice Reconciliation Assistant.
 
-* Hybrid NLU: regex and fuzzy entity extraction, rules, a TF-IDF + logistic-regression intent model, and an optional LLM fallback
-* Dialogue manager with multi-turn state: context carry-over, slot filling, user corrections, and pending yes/no or option questions
-* Deterministic, explainable matching engine; every number comes from the engine and never from a language model
-* Streamlit chat UI, CLI and a Python API; SQLite session persistence and a match-decision audit log
-* Fully offline by default; all data is synthetic
+The Invoice Reconciliation Assistant is a local conversational application for accounts-payable work. Users ask in everyday language whether an invoice is paid, what is owed to a vendor or what is overdue, instead of filtering spreadsheets by hand. The assistant matches vendor invoices to outgoing payments, asks the user to decide when a payment could belong to more than one invoice, reports outstanding and overdue balances, and exports the result as CSV. Every figure it reports comes from a deterministic, explainable matching engine, never from a language model.
 
-## Quick start
+## Features
+
+- Streamlit chat interface with sample prompts, a data preview, a match-decision audit log and CSV download; a terminal chat and a Python API are also included.
+- Hybrid local NLU: text normalisation, rule-based dialogue-control intents (yes/no, option choice, correction, follow-up, cancel) and a TF-IDF + logistic-regression intent classifier with a confidence threshold. An LLM fallback (OpenAI-compatible API or Ollama) can be switched on for low-confidence messages.
+- Entity extraction for invoice and payment numbers in loose formats (INV-1012, inv 1012, INV1012, invoice #1012), vendor names with typo tolerance, dates (31 Oct 2026, 2026-10-31, 31/10/2026, end of last month, today) and amounts (₹15,000, Rs 15000, 12.4k).
+- Multi-turn dialogue: carries the vendor and date across questions ("and for Globex?"), asks for missing information and resumes the original request, and asks which vendor is meant when a name is ambiguous.
+- Conversational corrections: "I meant Initrode", "use 30 Nov instead", "not INV-1015 but INV-1017", and changing an earlier match decision ("actually PAY-5004 is for INV-1007").
+- Matching rules: invoice number in the payment reference; small amount differences such as bank fees; part payments; same vendor and same amount; one payment covering several invoices; duplicate payments; payments with no invoice. Ambiguous and combined matches are always confirmed by the user.
+- Outstanding and overdue balances per vendor or across all vendors, as of any date, with days overdue.
+- Multi-currency display (₹, $, €): matching only within a currency, and totals are never added across currencies.
+- Persistent SQLite storage of conversation state, the turn log and an audit trail of every match decision.
+- Read-only by design: requests to mark invoices paid, move money, or delete or edit records are declined with an explanation.
+- Automated tests for entity extraction, intents, matching, dialogue flows, corrections, persistence and edge cases.
+
+## Requirements
+
+- Python 3.11 or later
+- Windows, macOS or Linux
+- No GPU and no API key needed; the LLM fallback is optional and off by default
+
+## Setup
+
+Windows PowerShell:
+
+```powershell
+py --version
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
+```
+
+If `py` is unavailable, install Python from https://www.python.org/downloads/ and enable **Add Python to PATH** during installation. You can then use `python -m pip` instead of `py -m pip`.
+
+macOS or Linux:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                     # optional, defaults work as-is
-
-streamlit run app.py                                     # web chat on http://localhost:8501
-python -m recon_assistant.app.cli --debug                # terminal chat
-pytest                                                   # 80 tests
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-To run on **BITS Prayogshala**, start Streamlit with
-`streamlit run app.py --server.port 8501 --server.address 0.0.0.0` and open the forwarded port.
+The app opens at http://localhost:8501. On a shared lab server, start it with `python -m streamlit run app.py --server.port 8501 --server.address 0.0.0.0` and open the forwarded port.
 
-### Regenerate data and evidence
+Terminal chat, with the NLU result and dialogue state printed after each reply:
 
 ```bash
-python scripts/generate_data.py        # data/*.csv (fixed, hand-designed cases + answer key)
-python scripts/build_nlu_data.py       # data/nlu/train.csv, test.csv (separate templates, seeds 42/43)
-python scripts/evaluate_nlu.py         # docs/results/nlu_eval.json   (intent + entity metrics)
-python scripts/run_transcripts.py      # docs/transcripts/UC1..UC5, N1..N7
-python scripts/benchmark_latency.py --reps 3   # docs/results/latency.json
-pytest --junitxml=docs/results/pytest.xml
+python -m recon_assistant.app.cli --debug
 ```
 
-### Run on a public dataset (closegate benchmark)
-
-`data/closegate/` holds the synthetic, Apache-2.0
-[closegate Reconciliation & Policy-Gate Benchmark](https://huggingface.co/datasets/neullabs/closegate-recon-bench)
-converted to our format. The originals are in `data/closegate/source/`; see `data/closegate/NOTICE.md`.
-The general ledger becomes payments (83), the sub-ledger becomes invoices (70), and each counterparty + currency becomes a vendor (12, USD and EUR).
+## Run tests
 
 ```bash
-python scripts/import_closegate.py        # re-create data/closegate/*.csv from source/
-python scripts/evaluate_closegate.py      # engine vs the benchmark's labels -> docs/results/closegate_eval.json
-RECON_DATA_DIR=data/closegate RECON_TODAY=2025-04-30 RECON_AMOUNT_TOLERANCE=5 streamlit run app.py
+python -m pytest -q
 ```
 
-(Windows PowerShell: `$env:RECON_DATA_DIR="data/closegate"; $env:RECON_TODAY="2025-04-30"; $env:RECON_AMOUNT_TOLERANCE="5"; streamlit run app.py`)
+## Natural-language examples
 
-Try: "Reconcile Bank A" → "USD"; "reconcile customer settlement" → "yes"; "show unmatched payments for vendor payment".
+These are examples, not the only accepted phrasings:
 
-### Python API
+- Is my invoice paid?
+- Has inv 1003 been settled?
+- Reconcile Globex
+- Reconcile all vendors as of 31 Oct 2026
+- What do we owe Initech as of end of last month?
+- Which invoices are overdue?
+- And for Stark Packaging?
+- Show unmatched payments
+- What needs my review?
+- PAY-5004 is for INV-1007
+- Sorry, I meant Initrode
+- Use 30 Nov 2026 instead
+- Export the report
 
-```python
-from recon_assistant.app.assistant import Assistant
-bot = Assistant()
-print(bot.handle("demo", "Reconcile Globex").text)
-print(bot.handle("demo", "2").text)          # choose option 2 for the ambiguous payment
+When the assistant asks a question, reply with just the missing piece. If it asks which invoice to check, reply `INV-1012`. If it offers numbered options for an ambiguous payment, reply `2`, `the second one`, an invoice number, or `none`. If it asks you to confirm a combined payment, reply `yes` or `no`. Say `cancel` to drop a pending question.
+
+## Architecture
+
+```
+Streamlit chat UI  /  terminal chat  /  Python API
+        ↓
+Assistant facade: load session → understand → decide → respond → save
+        ↓
+NLU: normalisation → entity extraction → entity masking → intent classification
+     (rules → TF-IDF + logistic regression → optional LLM fallback)
+        ↓
+Dialogue manager: pending questions, corrections, follow-ups, slot filling, validation
+        ↓
+Reconciliation service: matching rules, invoice status, balances, issues, CSV export
+        ↓
+Template responses (currency formatting) → SQLite (state, turn log, decision audit)
 ```
 
-## Try these
+Diagrams of the architecture, the dialogue decision flow and the matching rules are in `docs/diagrams/`.
 
-| Use case | Example conversation |
-| --- | --- |
-| UC1 Invoice status, missing id | "Is my invoice paid?" → "inv 1003" → "what about the overdue ones?" |
-| UC2 Reconcile a vendor | "Reconcile Stark Packaging" → "which ones are overdue?" → "and for Initech?" |
-| UC3 Ambiguous matches | "Reconcile my invoices" → "Globex" → "the second one" → "yes" |
-| UC4 Report and export | "What do we owe in total as of 31 Oct 2026?" → "and for Acme?" → "export the report" |
-| UC5 Corrections | "How much do we owe Initech as of 31 Oct 2026?" → "sorry, I meant Initrode" → "use 30 Nov 2026 instead" → "actually PAY-5004 is for INV-1007" |
+## Source layout
 
-## Repository layout and ownership
+- `app.py` — Streamlit entry point.
+- `recon_assistant/config.py` — settings read from environment variables or `.env`.
+- `recon_assistant/nlu/` — `preprocess.py` (normalisation, gibberish check), `entities.py` (ids, vendors, dates, amounts, options, negation), `intent_classifier.py` (rules, ML model, spell correction), `llm_fallback.py` (optional LLM), `pipeline.py` (end-to-end parse).
+- `recon_assistant/dialogue/` — `state.py` (dialogue state and pending questions), `manager.py` (dialogue policy).
+- `recon_assistant/reconciliation/` — `repository.py` (validated CSV loader), `matcher.py` (matching rules), `service.py` (status, balances, validation, export).
+- `recon_assistant/app/` — `assistant.py` (facade and error handling), `responses.py` (reply templates), `persistence.py` (SQLite store), `cli.py` (terminal chat).
+- `recon_assistant/ui/streamlit_app.py` — chat interface and sidebar.
+- `data/` — synthetic vendors, invoices, payments and the matching answer key; `data/nlu/` holds intent training and test sentences; `data/closegate/` holds a converted public benchmark.
+- `scripts/` — data generation, NLU dataset building and evaluation, public-dataset import and evaluation, scripted transcripts and a latency benchmark.
+- `tests/` — automated tests.
+- `docs/` — diagrams, transcripts, evaluation results and screenshots.
 
-| Path | Module | Owner |
+## Data
+
+The default ledger in `data/` is synthetic and hand-designed: six fictional vendors with INR invoices and payments, built so that every matching situation appears at least once, with an answer key for testing. `python scripts/generate_data.py` recreates it.
+
+`data/closegate/` holds the public [closegate Reconciliation & Policy-Gate Benchmark](https://huggingface.co/datasets/neullabs/closegate-recon-bench) (Apache-2.0, synthetic), converted to the same format: sub-ledger entries become invoices, general-ledger entries become payments, and each counterparty and currency becomes a vendor. The original files and an attribution notice are in `data/closegate/`. To chat with this ledger:
+
+```powershell
+$env:RECON_DATA_DIR="data/closegate"; $env:RECON_TODAY="2025-04-30"; $env:RECON_AMOUNT_TOLERANCE="5"
+py -m streamlit run app.py
+```
+
+On macOS or Linux: `RECON_DATA_DIR=data/closegate RECON_TODAY=2025-04-30 RECON_AMOUNT_TOLERANCE=5 python -m streamlit run app.py`
+
+Any ledger with the same CSV columns (`vendors.csv`, `invoices.csv`, `payments.csv`) can be loaded the same way. Columns, dates, amounts and vendor references are validated at start-up.
+
+## Configuration
+
+Copy `.env.example` to `.env` to change settings. Everything is optional.
+
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `recon_assistant/nlu/` | preprocessing, entities, hybrid intent classifier, LLM fallback, pipeline | Member 1 |
-| `recon_assistant/dialogue/` | dialogue state, dialogue manager policy | Member 2 |
-| `recon_assistant/reconciliation/` | repository, matcher, reconciliation service | Member 3 |
-| `recon_assistant/app/`, `recon_assistant/ui/`, `app.py`, `recon_assistant/config.py` | response generation, assistant facade, persistence, CLI, Streamlit UI | Member 4 |
-| `scripts/` | data generation, NLU dataset, evaluation, transcripts, latency | shared (see `docs/CONTRIBUTIONS.md`) |
-| `tests/` | `test_nlu.py` (M1), `test_dialogue.py` (M2), `test_matching.py` and `test_closegate.py` (M3), `test_app.py` (M4), `test_scenarios.py` and `test_negative.py` (shared) | |
-| `docs/` | diagrams, transcripts, results, screenshots | |
+| `RECON_TODAY` | 2026-11-30 | The date treated as today, fixed so results are reproducible |
+| `RECON_DATA_DIR` | `data` | Folder with the ledger CSV files |
+| `RECON_AMOUNT_TOLERANCE` | 1.0 | Largest amount difference still treated as a match |
+| `RECON_INTENT_THRESHOLD` | 0.45 | Below this confidence the assistant asks the user to rephrase |
+| `LLM_PROVIDER` | none | `openai` or `ollama` to enable the LLM fallback |
 
-## Reproducibility
+## Data and privacy
 
-* "Today" is fixed by `RECON_TODAY` (default 2026-11-30). Data is hand-designed and checked into the repo; NLU data uses fixed seeds.
-* Logistic regression uses `random_state=42`; the model is retrained at start-up (about 0.1 s), so no pickle or version drift.
-* Tested on Python 3.13 with the versions pinned in `requirements.txt`, on CPU only. The LLM fallback is off by default.
-* The Phase I submission is tagged `assignment-1`.
+The app creates `output/sessions.db` locally for conversation state and the decision audit, and writes CSV exports to `output/`. It uses synthetic data only. Do not load real vendor, bank or personal data. The assistant is read-only and never changes the source ledger. When the optional LLM fallback is on, only the user's sentence is sent, never ledger data, and the model may only return a label from a fixed list. Keep API keys in `.env`, which is excluded from Git. Before any real deployment, add authentication, per-user authorisation, secure hosting, backups, retention controls and a privacy review.
 
-## Safety and scope
+## Important limitations
 
-The assistant is read-only. It refuses requests to mark invoices paid, move money, or delete or edit records. It never
-uses real credentials or personal data. Optional LLM calls receive only the user's sentence, never ledger data,
-and may only return one label from a fixed list.
+- The intent model is trained on a small set of synthetic English sentences. Unusual phrasings can fall below the confidence threshold and get "Sorry, I didn't understand"; Hindi and Hinglish are not supported.
+- Vendors are recognised only by the names and aliases in `vendors.csv`.
+- Combined-payment matching tries groups of 2–3 invoices, which is fine for small ledgers but slow for vendors with very many open invoices.
+- Payments must be dated on or after the invoice, so advance payments are reported as unmatched.
+- Currencies are shown separately and never converted. Credit notes, taxes and deductions such as GST or TDS are not modelled.
+- Match decisions are stored per conversation session, so one user's decisions do not affect another session.
+- One question can be pending at a time; a correction drops any pending question.
+- Replies are template-based: accurate and consistent, but not very varied in wording.
+- Single local profile; not production-ready for multiple users.
+
+## Assignment evidence checklist
+
+Run the app and the tests on BITS Prayogshala, capture genuine screenshots, record actual outputs and update the report. Each of the four members should own and explain a real module, contribute commits from their own account and demonstrate their code. Do not claim unverified results or contributions.
+
+## AI assistance disclosure
+
+Update the submission report to describe the actual AI assistance used. The team must review, understand, execute and take responsibility for all submitted code and results.

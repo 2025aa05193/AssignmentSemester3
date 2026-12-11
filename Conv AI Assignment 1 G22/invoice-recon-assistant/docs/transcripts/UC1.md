@@ -4,7 +4,7 @@ Session `transcript-UC1`, today fixed at 2026-11-30.
 
 **User (1):** Is my invoice paid?
 
-<sub>intent `invoice_status` (0.90, ml) · acts `ask_slot` · 6 ms</sub>
+<sub>intent `invoice_status` (0.90, ml) · acts `ask_slot` · 2 ms</sub>
 
 **Assistant:**
 
@@ -14,7 +14,7 @@ Which invoice should I check? Please give the invoice number, e.g. **INV-1012**.
 
 **User (2):** inv 1003
 
-<sub>intent `invoice_status` (0.95, ml) · acts `invoice_status` · 10 ms</sub>
+<sub>intent `invoice_status` (0.95, ml) · acts `invoice_status` · 2 ms</sub>
 
 **Assistant:**
 
@@ -27,7 +27,7 @@ Which invoice should I check? Please give the invoice number, e.g. **INV-1012**.
 
 **User (3):** what about the overdue ones?
 
-<sub>intent `overdue_invoices` (0.73, ml) · acts `balance` · 11 ms</sub>
+<sub>intent `overdue_invoices` (0.73, ml) · acts `balance` · 2 ms</sub>
 
 **Assistant:**
 

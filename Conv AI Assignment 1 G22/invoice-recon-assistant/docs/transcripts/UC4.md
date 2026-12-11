@@ -4,7 +4,7 @@ Session `transcript-UC4`, today fixed at 2026-11-30.
 
 **User (1):** What do we owe in total as of 31 Oct 2026?
 
-<sub>intent `outstanding_balance` (0.85, ml) · acts `balance` · 13 ms</sub>
+<sub>intent `outstanding_balance` (0.85, ml) · acts `balance` · 2 ms</sub>
 
 **Assistant:**
 
@@ -32,7 +32,7 @@ Outstanding invoices for **all vendors** as of 31 Oct 2026:
 
 **User (2):** and for Acme?
 
-<sub>intent `followup` (1.00, rule) · acts `balance` · 3 ms</sub>
+<sub>intent `followup` (1.00, rule) · acts `balance` · 0 ms</sub>
 
 **Assistant:**
 
@@ -49,7 +49,7 @@ Outstanding invoices for **Acme Supplies Pvt Ltd** as of 31 Oct 2026:
 
 **User (3):** export the report
 
-<sub>intent `export_report` (0.94, ml) · acts `export` · 12 ms</sub>
+<sub>intent `export_report` (0.94, ml) · acts `export` · 2 ms</sub>
 
 **Assistant:**
 
