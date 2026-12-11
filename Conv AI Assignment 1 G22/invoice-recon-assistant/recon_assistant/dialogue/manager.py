@@ -24,13 +24,16 @@ from pathlib import Path
 
 from ..nlu.entities import ALL_VENDORS
 from ..nlu.pipeline import NLUResult
+from ..nlu.query_parser import QuerySpec, parse_query
 from ..reconciliation.matcher import COMBINED
+from ..reconciliation.query import QueryEngine
 from ..reconciliation.service import ReconciliationService, ValidationError
 from .state import DialogueState, Pending
 
 log = logging.getLogger(__name__)
 
-TASK_INTENTS = {"invoice_status", "reconcile", "outstanding_balance", "overdue_invoices",
+TASK_INTENTS = {"invoice_status", "reconcile", "outstanding_balance", "overdue_invoices", "data_query",
+                "payment_lookup",
                 "unmatched_payments", "review_queue", "manual_match", "export_report"}
 REQUIRED_SLOTS = {"invoice_status": ["invoice_id"], "reconcile": ["vendor"],
                   "manual_match": ["payment_id", "invoice_id"]}
@@ -50,6 +53,7 @@ class DialogueManager:
         self.today = today
         self.output_dir = Path(output_dir)
         self.threshold = threshold
+        self.query = QueryEngine(service)
         # Earliest date in the loaded ledger (not hard-coded: another ledger may be loaded).
         dates = [i.invoice_date for i in self.repo.invoices.values()]
         self.earliest = min(dates) if dates else today
@@ -82,13 +86,16 @@ class DialogueManager:
                 return [Act("not_understood", {"alternatives": nlu.alternatives})]
         if intent in ("greet", "goodbye", "help", "out_of_scope", "unsupported_action"):
             return [Act(intent)]
+        if intent == "date_info":
+            return [Act("date_info", {"today": self.today, "as_of": state.as_of(self.today)})]
         if intent in TASK_INTENTS:
             return self._run_task(intent, nlu, state)
         return [Act("not_understood", {"alternatives": nlu.alternatives})]
 
     # =====================================================================
     # slot handling
-    def _merge_entities(self, nlu: NLUResult, state: DialogueState, reason: str) -> list[Act]:
+    def _merge_entities(self, nlu: NLUResult, state: DialogueState, reason: str,
+                        dates_as_of: bool = True) -> list[Act]:
         """Copy entities into slots. Returns error acts for invalid values."""
         ents, errors = nlu.entities, []
         if ents.invalid_dates:
@@ -107,7 +114,7 @@ class DialogueManager:
         if ents.first("payment_ids"):
             state.set_slot("payment_id", ents.first("payment_ids"), reason)
         d = ents.first("dates")
-        if d:
+        if d and dates_as_of:
             state.set_slot("as_of", d, reason)
         return errors
 
@@ -131,7 +138,10 @@ class DialogueManager:
                   merge: bool = True) -> list[Act]:
         acts: list[Act] = []
         if merge and nlu is not None:
-            errors = self._merge_entities(nlu, state, f"turn {state.turn}: {intent}")
+            # In open questions a date is usually a filter ("paid after 15 Oct"), not the as-of date,
+            # unless the user says "as of".
+            dates_as_of = intent != "data_query" or bool(re.search(r"\bas (of|at|on)\b", nlu.cleaned, re.I))
+            errors = self._merge_entities(nlu, state, f"turn {state.turn}: {intent}", dates_as_of)
             if errors:
                 if errors[0].type == "clarify_vendor":
                     state.pending = Pending(kind="vendor", intent=intent, options=[[c] for c in errors[0].data["candidates"]])
@@ -148,11 +158,14 @@ class DialogueManager:
         state.pending = None
         as_of = state.as_of(self.today)
         acts += self._date_notes(as_of)
-        state.last_task = {"intent": intent, "slots": dict(state.slots)}
+        prev_query = (state.last_task or {}).get("query")
+        state.last_task = {"intent": intent, "slots": dict(state.slots), "query": prev_query}
         try:
             handler = getattr(self, f"_task_{intent}")
             if intent == "manual_match":
                 acts += handler(state, as_of, invoice_group)
+            elif intent in ("data_query", "payment_lookup"):
+                acts += handler(state, as_of, nlu)
             else:
                 acts += handler(state, as_of)
         except ValidationError as exc:
@@ -246,9 +259,59 @@ class DialogueManager:
         state.set_slot("invoice_id", None, "match recorded")
         return acts
 
+    def _task_data_query(self, state, as_of, nlu):
+        """Open questions: counts, totals, averages, extremes, filtered and ranked lists."""
+        if nlu is not None and nlu.intent == "data_query":
+            vendor = nlu.entities.first("vendors")            # scope only to a vendor named in this question
+            spec = parse_query(nlu.cleaned, self.today, vendor)
+        else:                                                  # follow-up / correction: reuse the last question
+            prev = state.last_task.get("query")
+            spec = QuerySpec.from_dict(prev) if prev else QuerySpec(op="count")
+            spec.vendor = state.slots.get("vendor")
+            if nlu is not None:                                # "and in October?" changes the period
+                extra = parse_query(nlu.cleaned, self.today)
+                if extra.date_field:
+                    spec.date_field = spec.date_field or extra.date_field
+                    spec.date_from, spec.date_to = extra.date_from, extra.date_to
+        state.last_task["query"] = spec.to_dict()
+        result = self.query.run(spec, as_of, state.overrides_tuple())
+        if spec.op == "list" and spec.target != "vendors":
+            state.last_report = {"intent": "data_query", "vendor": None if spec.vendor in (None, "*") else spec.vendor,
+                                 "as_of": as_of.isoformat(), "query": spec.to_dict()}
+        return [Act("query_result", {"result": result})]
+
+    def _task_payment_lookup(self, state, as_of, nlu):
+        """'Find the payment tied to INV-1054' / 'What is PAY-5010 for?'"""
+        ents = nlu.entities if nlu is not None else None
+        pay_id = ents.first("payment_ids") if ents else None
+        inv_id = ents.first("invoice_ids") if ents else None
+        if not pay_id and not inv_id:                       # follow-up or slot answer: use context
+            inv_id, pay_id = state.slots.get("invoice_id"), state.slots.get("payment_id")
+        ov = state.overrides_tuple()
+        if pay_id and not inv_id:
+            row = self.query.lookup_payment(pay_id, as_of, ov)
+            if row is None:
+                raise ValidationError(f"unknown_payment:{pay_id}")
+            state.set_slot("vendor", row.payment.vendor_id, "inferred from payment")
+            return [Act("payment_detail", {"row": row, "as_of": as_of})]
+        if inv_id:
+            if inv_id not in self.repo.invoices:
+                raise ValidationError(f"unknown_invoice:{inv_id}")
+            info = self.query.payments_for_invoice(inv_id, as_of, ov)
+            state.set_slot("vendor", info["status"].vendor_id, "inferred from invoice")
+            return [Act("invoice_payments", {**info, "as_of": as_of})]
+        state.pending = Pending(kind="slot", intent="payment_lookup", slot="invoice_id")
+        return [Act("ask_slot", {"slot": "lookup_id", "intent": "payment_lookup", "hint": {}, "attempt": 0})]
+
     def _task_export_report(self, state, as_of):
         rep = state.last_report or {"intent": "outstanding_balance", "vendor": None, "as_of": as_of.isoformat()}
         rep_as_of = date.fromisoformat(rep["as_of"])
+        if rep["intent"] == "data_query" and rep.get("query"):
+            spec = QuerySpec.from_dict(rep["query"])
+            name = f"query_{state.session_id[:8]}_{spec.target}_{rep_as_of.isoformat()}.csv"
+            path, rows = self.query.export(spec, rep_as_of, self.output_dir / name, state.overrides_tuple())
+            return [Act("export", {"path": str(path), "rows": rows, "vendor": rep.get("vendor"), "as_of": rep_as_of,
+                                   "what": spec.target})]
         name = f"reconciliation_{state.session_id[:8]}_{rep.get('vendor') or 'ALL'}_{rep_as_of.isoformat()}.csv"
         path = self.svc.export_csv(self.output_dir / name, rep_as_of, rep.get("vendor"), state.overrides_tuple())
         rows = len(self.svc.statuses(rep_as_of, rep.get("vendor"), state.overrides_tuple()))
@@ -298,7 +361,8 @@ class DialogueManager:
                     state.pending = Pending(kind="vendor", intent=p.intent, options=[[c] for c in ents.vendor_candidates])
                     return [Act("clarify_vendor", {"candidates": [(c, self.repo.vendor_name(c)) for c in ents.vendor_candidates]})]
             elif p.slot == "invoice_id":
-                value = ents.first("invoice_ids")
+                value = ents.first("invoice_ids") or (ents.first("payment_ids") if p.intent == "payment_lookup"
+                                                      else None)
             elif p.slot == "payment_id":
                 value = ents.first("payment_ids")
             if value:
@@ -441,6 +505,8 @@ class DialogueManager:
             return "manual_match"
         if ents.invoice_ids:
             return "invoice_status"
+        if ents.payment_ids:
+            return "payment_lookup"
         if ents.vendors or ents.dates:
             return state.last_task["intent"] if state.last_task else "outstanding_balance"
         return None

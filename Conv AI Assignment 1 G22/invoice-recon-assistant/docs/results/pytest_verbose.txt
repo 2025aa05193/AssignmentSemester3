@@ -73,6 +73,24 @@ tests/test_nlu.py::test_intents[is inv 1012 paid?-invoice_status] PASSED
 tests/test_nlu.py::test_intents[reconcile globex-reconcile] PASSED
 tests/test_nlu.py::test_intents[outstnading balnce for acme-outstanding_balance] PASSED
 tests/test_nlu.py::test_heldout_intent_accuracy PASSED
+tests/test_queries.py::test_query_parser[How many invoices are processed?-expected0] PASSED
+tests/test_queries.py::test_query_parser[how many payments are unmatched-expected1] PASSED
+tests/test_queries.py::test_query_parser[total paid to Globex in October-expected2] PASSED
+tests/test_queries.py::test_query_parser[List invoices above 20k due in December-expected3] PASSED
+tests/test_queries.py::test_query_parser[invoices between 10k and 30k-expected4] PASSED
+tests/test_queries.py::test_query_parser[top 3 largest payments-expected5] PASSED
+tests/test_queries.py::test_query_parser[Which vendor do we owe the most?-expected6] PASSED
+tests/test_queries.py::test_query_parser[what's the oldest unpaid invoice?-expected7] PASSED
+tests/test_queries.py::test_query_parser[total payments in EUR above 50k-expected8] PASSED
+tests/test_queries.py::test_query_parser[number of invoices issued last month-expected9] PASSED
+tests/test_queries.py::test_count_and_follow_up PASSED
+tests/test_queries.py::test_payment_lookups PASSED
+tests/test_queries.py::test_lookup_unknown_invoice PASSED
+tests/test_queries.py::test_totals_match_raw_data PASSED
+tests/test_queries.py::test_rankings_and_special_filters PASSED
+tests/test_queries.py::test_filtered_list_export PASSED
+tests/test_queries.py::test_date_info_and_summary PASSED
+tests/test_queries.py::test_public_ledger_questions PASSED
 tests/test_scenarios.py::test_uc1_invoice_status_with_missing_id PASSED
 tests/test_scenarios.py::test_uc2_reconcile_vendor_and_carry_context PASSED
 tests/test_scenarios.py::test_uc3_resolve_ambiguous_matches PASSED

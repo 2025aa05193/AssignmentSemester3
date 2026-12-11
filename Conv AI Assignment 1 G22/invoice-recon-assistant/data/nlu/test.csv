@@ -1,4 +1,14 @@
 text,intent
+count invoices that are still open,data_query
+give me every supplier,data_query
+how many bills have been recorded,data_query
+how much did we pay Acme this month,data_query
+how much did we pay Globex this month,data_query
+invoices greater than 30k from Umbrella,data_query
+invoices greater than 30k from acme supplies,data_query
+number of payments in october,data_query
+what's the mean invoice value,data_query
+which is the most expensive invoice,data_query
 can you export this as a spreadsheet,export_report
 export it please,export_report
 i want to download the outstanding list,export_report
@@ -44,6 +54,14 @@ show late payments due as of 31 Oct 2026,overdue_invoices
 show late payments due as of today,overdue_invoices
 which Acme invoices are past due,overdue_invoices
 which Stark Packaging invoices are past due,overdue_invoices
+locate the payment linked to INV-1001,payment_lookup
+locate the payment linked to inv-1009,payment_lookup
+tell me about payment PAY-5012,payment_lookup
+tell me about payment PAY5005,payment_lookup
+what's PAY-5004 about,payment_lookup
+what's pay 5010 about,payment_lookup
+which payment cleared INV-1001,payment_lookup
+which payment cleared INV1015,payment_lookup
 kick off reconciliation for every vendor,reconcile
 match all payments against invoices for Globex,reconcile
 match all payments against invoices for Initrode,reconcile
@@ -57,7 +75,9 @@ what is waiting for my decision,review_queue
 any duplicate or extra payments for Globex,unmatched_payments
 are there payments we couldn't link,unmatched_payments
 show payments with no matching invoice,unmatched_payments
-erase PAY-5004 from records,unsupported_action
+erase PAY-5012 from records,unsupported_action
+erase payment 5017 from records,unsupported_action
 mark INV-1004 as settled anyway,unsupported_action
-mark inv 1012 as settled anyway,unsupported_action
-please pay invoice 1020 for me,unsupported_action
+mark inv-1009 as settled anyway,unsupported_action
+please pay INV-1001 for me,unsupported_action
+please pay inv-1009 for me,unsupported_action

@@ -27,8 +27,13 @@ SLOT_QUESTION = {
     "invoice_id": "Which invoice should I check? Please give the invoice number, e.g. **INV-1012**.",
     "vendor": "Which vendor should I reconcile? You can also say **all vendors**.",
     "payment_id": "Which payment is it? Please give the payment ID, e.g. **PAY-5004**.",
+    "lookup_id": "Which invoice or payment should I look up? For example **INV-1012** or **PAY-5004**.",
 }
-SLOT_LABEL = {"vendor": "vendor", "invoice_id": "invoice", "payment_id": "payment", "as_of": "as-of date"}
+SLOT_LABEL = {"vendor": "vendor", "invoice_id": "invoice", "payment_id": "payment", "as_of": "as-of date",
+              "lookup_id": "invoice or payment number"}
+PAYMENT_STATUS_LABEL = {"matched": "Matched", "unmatched": "No matching invoice", "duplicate": "Possible duplicate",
+                        "pending_review": "Needs your decision", "after_as_of": "Dated after the as-of date"}
+LIST_LIMIT = 15
 
 
 def inr(amount: float) -> str:
@@ -92,6 +97,11 @@ class ResponseGenerator:
     def _goodbye(self, _):
         return "Goodbye! Your decisions in this session are saved."
 
+    def _date_info(self, data):
+        extra = "" if data["as_of"] == data["today"] else f" Your questions currently use **{d(data['as_of'])}** as the as-of date."
+        return (f"I treat **{d(data['today'])}** as today.{extra} Add \"as of <date>\" to any question to see the "
+                "position on another date.")
+
     def _help(self, _):
         return ("I can:\n"
                 "- **Check an invoice** - \"Is INV-1012 paid?\"\n"
@@ -99,6 +109,10 @@ class ResponseGenerator:
                 "- **Report balances** - \"Outstanding for Acme as of 31 Oct\", \"What is overdue?\"\n"
                 "- **Show problem payments** - \"Show unmatched payments\"\n"
                 "- **Record a match** - \"PAY-5004 is for INV-1007\"\n"
+                "- **Answer questions about the data** - \"How many invoices are processed?\", \"Find the payment tied "
+                "to INV-1012\", \"What is PAY-5010 for?\", \"Total paid to Globex in October\", \"Average invoice "
+                "amount\", \"Top 5 payments\", \"Invoices above 20k due in December\", \"Which vendor do we owe "
+                "the most?\", \"Any invoices with no payment?\"\n"
                 "- **Export** - \"Export the report\" (CSV)\n\n"
                 "You can correct me at any time, e.g. \"I meant Initrode\" or \"use 30 Nov instead\".")
 
@@ -120,7 +134,9 @@ class ResponseGenerator:
     def _not_understood(self, data):
         alts = [a for a, p in data.get("alternatives", []) if p > 0.1]
         hint = (" Did you mean " + " or ".join(f"*{a.replace('_', ' ')}*" for a in alts) + "?") if alts else ""
-        return f"Sorry, I didn't understand that.{hint} Type **help** for examples."
+        return (f"Sorry, I didn't understand that.{hint} You can ask about invoices, payments and vendors in your own "
+                "words - for example \"How many invoices are overdue?\", \"Find the payment tied to INV-1012\" or "
+                "\"Total paid to Acme in October\". Type **help** for more.")
 
     def _nothing_pending(self, _):
         return "There's nothing waiting for a yes/no or an option right now. What would you like to check?"
@@ -335,8 +351,181 @@ class ResponseGenerator:
         return (f"{prefix}{verb}: **{p.payment_id}** ({money(p.amount, p.currency)}) → {', '.join(data['invoice_ids'])}. {st}. "
                 f"{s.vendor_name} outstanding is now **{money(s.outstanding, s.currency)}** ({money(s.overdue, s.currency)} overdue).")
 
+    # ---- open questions ----------------------------------------------------------------
+    STATUS_ADJ = {"paid": "paid", "unpaid": "unpaid", "overdue": "overdue", "partially_paid": "part-paid",
+                  "paid_late": "late-paid",
+                  "matched": "matched", "unmatched": "unmatched", "duplicate": "duplicate"}
+
+    def _noun(self, spec, count: int | None = None) -> str:
+        """'9 overdue invoices', '1 unmatched payment', 'unpaid invoice'."""
+        noun = spec.target if count != 1 else spec.target[:-1]
+        adj = " ".join(self.STATUS_ADJ[x] for x in spec.statuses if x in self.STATUS_ADJ)
+        if spec.currency:
+            adj = (adj + " " + spec.currency).strip()
+        words = [str(count)] if count is not None else []
+        suffix = " awaiting your review" if "pending_review" in spec.statuses else ""
+        if "no_payment" in spec.statuses:
+            suffix += " with no payment at all"
+        return " ".join(words + ([adj] if adj else []) + [noun]) + suffix
+
+    def _describe_filters(self, spec, as_of) -> str:
+        parts = []
+        if spec.vendor not in (None, "*"):
+            parts.append(f"for {self.repo.vendor_name(spec.vendor)}")
+        if spec.min_amount is not None and spec.max_amount is not None:
+            parts.append(f"between {spec.min_amount:,.0f} and {spec.max_amount:,.0f}")
+        elif spec.min_amount is not None:
+            parts.append(f"above {spec.min_amount:,.0f}")
+        elif spec.max_amount is not None:
+            parts.append(f"below {spec.max_amount:,.0f}")
+        if spec.date_field:
+            label = {"invoice_date": "issued", "due_date": "due", "payment_date": "made"}[spec.date_field]
+            if spec.date_from and spec.date_to:
+                parts.append(f"{label} {d(date.fromisoformat(spec.date_from))} – {d(date.fromisoformat(spec.date_to))}")
+            elif spec.date_from:
+                parts.append(f"{label} on or after {d(date.fromisoformat(spec.date_from))}")
+            else:
+                parts.append(f"{label} on or before {d(date.fromisoformat(spec.date_to))}")
+        return (" " + ", ".join(parts) if parts else "") + f" (as of {d(as_of)})"
+
+    def _breakdown(self, res) -> str:
+        if not res.breakdown:
+            return ""
+        labels = STATUS_LABEL if res.spec.target == "invoices" else {
+            "matched": "matched to invoices", "unmatched": "with no matching invoice",
+            "duplicate": "possible duplicates", "pending_review": "awaiting your decision"}
+        return "; ".join(f"{n} {labels.get(k, k).lower()}" for k, n in
+                         sorted(res.breakdown.items(), key=lambda kv: -kv[1]))
+
+    def _invoice_table(self, rows) -> str:
+        out = ["| Invoice | Vendor | Issued | Due | Amount | Outstanding | Status |",
+               "| --- | --- | --- | --- | ---: | ---: | --- |"]
+        for r in rows[:LIST_LIMIT]:
+            out.append(f"| {r.invoice_id} | {r.vendor_name} | {d(r.invoice_date)} | {d(r.due_date)} | "
+                       f"{money(r.amount, r.currency)} | {money(r.outstanding, r.currency)} | {STATUS_LABEL[r.status]} |")
+        return "\n".join(out)
+
+    def _payment_table(self, rows) -> str:
+        out = ["| Payment | Vendor | Date | Amount | Reference | Status | Invoices |",
+               "| --- | --- | --- | ---: | --- | --- | --- |"]
+        for r in rows[:LIST_LIMIT]:
+            p = r.payment
+            out.append(f"| {p.payment_id} | {r.vendor_name} | {d(p.payment_date)} | {money(p.amount, p.currency)} | "
+                       f"{p.reference} | {PAYMENT_STATUS_LABEL[r.status]} | {', '.join(r.invoices) or '-'} |")
+        return "\n".join(out)
+
+    def _query_result(self, data):
+        res = data["result"]
+        spec, noun = res.spec, res.spec.target
+        filters = self._describe_filters(spec, res.as_of)
+        if noun == "vendors":
+            if spec.op == "count":
+                return f"There are **{res.count} vendors** in the ledger{filters}."
+            if spec.op in ("max", "min") and res.rows:
+                most = "the most" if spec.op == "max" else "the least"
+                label = {"outstanding": f"we owe {most}", "overdue": f"with {most} overdue",
+                         "total_paid": f"we have paid {most}", "total_invoiced": f"that invoiced {most}"
+                         }[spec.measure or "total_invoiced"]
+                parts = [f"**{v.vendor_name}** ({money(getattr(v, spec.measure or 'total_invoiced'), v.currency)})"
+                         for v in res.rows]
+                per = " per currency" if len(parts) > 1 else ""
+                return f"Vendor {label}{per}{filters}: " + "; ".join(parts) + "."
+            return f"**{res.count} vendors**{filters}:\n\n" + self._summary_table(res.rows)
+        later = ""
+        if res.not_yet_recorded and not spec.date_field:
+            n = res.not_yet_recorded
+            later = (f" {n} more {noun if n != 1 else noun[:-1]} {'are' if n != 1 else 'is'} dated after "
+                     f"{d(res.as_of)} and not included.")
+        if res.count == 0:
+            return f"No {self._noun(spec)} found{filters}."
+        what = "outstanding amount" if res.measure == "outstanding" else "amount"
+        if spec.op == "count":
+            return f"**{self._noun(spec, res.count)}**{filters}: {self._breakdown(res)}.{later}"
+        if spec.op in ("sum", "avg"):
+            label = "Total" if spec.op == "sum" else "Average"
+            if len(res.values) == 1:
+                ccy, amount = next(iter(res.values.items()))
+                value = money(amount, ccy)
+            else:   # never combine currencies: one figure per currency
+                value = "; ".join(f"{money(v, c)} ({c})" for c, v in sorted(res.values.items()))
+            return f"{label} {what} of {self._noun(spec, res.count)}{filters}: **{value}**.{later}"
+        if spec.op == "first":
+            word = "Most recent" if spec.sort == "date_desc" else "Oldest"
+            r = res.rows[0]
+            if noun == "payments":
+                p = r.payment
+                return (f"{word} {self._noun(spec, 1)[2:]}{filters}: **{p.payment_id}**, {money(p.amount, p.currency)} "
+                        f"to {r.vendor_name} on {d(p.payment_date)} ({PAYMENT_STATUS_LABEL[r.status].lower()}).")
+            return (f"{word} {self._noun(spec, 1)[2:]}{filters}: **{r.invoice_id}** from {r.vendor_name}, issued "
+                    f"{d(r.invoice_date)}, due {d(r.due_date)}, {money(r.amount, r.currency)} "
+                    f"({STATUS_LABEL[r.status].lower()}"
+                    + (f", {money(r.outstanding, r.currency)} outstanding, {r.days_overdue} days overdue"
+                       if r.days_overdue else "") + ").")
+        if spec.op in ("max", "min"):
+            word = "Largest" if spec.op == "max" else "Smallest"
+            r = res.rows[0]
+            if noun == "payments":
+                p = r.payment
+                return (f"{word} {self._noun(spec, 1)[2:]}{filters}: **{p.payment_id}**, {money(p.amount, p.currency)} "
+                        f"to {r.vendor_name} on {d(p.payment_date)} ({PAYMENT_STATUS_LABEL[r.status].lower()}"
+                        f"{' → ' + ', '.join(r.invoices) if r.invoices else ''}).")
+            amt = r.outstanding if res.measure == "outstanding" else r.amount
+            return (f"{word} {self._noun(spec, 1)[2:]} by {what}{filters}: **{r.invoice_id}** from {r.vendor_name}, "
+                    f"{money(amt, r.currency)} ({STATUS_LABEL[r.status].lower()}, due {d(r.due_date)}).")
+        table = self._invoice_table(res.rows) if noun == "invoices" else self._payment_table(res.rows)
+        shown = min(len(res.rows), LIST_LIMIT)
+        total = len(res.rows)
+        head = f"**{self._noun(spec, res.count)}**{filters}"
+        if spec.limit:
+            head = f"Top {total} of {self._noun(spec, res.count)}{filters}"
+        tail = ""
+        if total > shown:
+            tail = f"\n\nShowing the first {shown} of {total}. Say **export the report** for the full list as CSV."
+        return f"{head}:\n\n{table}{tail}"
+
+    def _payment_detail(self, data):
+        r, as_of = data["row"], data["as_of"]
+        p = r.payment
+        lines = [f"**{p.payment_id}** – {money(p.amount, p.currency)} to {r.vendor_name} on {d(p.payment_date)} "
+                 f"({p.method or 'payment'}, reference \"{p.reference}\").",
+                 f"- Status as of {d(as_of)}: **{PAYMENT_STATUS_LABEL[r.status]}**"]
+        if r.status == "matched":
+            lines.append(f"- Applied to: {', '.join(r.invoices)} ({RULE_LABEL.get(r.rule, r.rule)}); "
+                         f"{money(r.allocated, p.currency)} allocated")
+            extra = round(p.amount - r.allocated, 2)
+            if extra > 0.005:
+                lines.append(f"- {money(extra, p.currency)} of it was not needed by the invoice(s)")
+        elif r.status == "pending_review":
+            lines.append(f"- Could belong to {', '.join(r.invoices)}. Say **what needs my review** to decide.")
+        elif r.status == "duplicate":
+            lines.append("- The invoice it quotes is already paid, so this looks like a duplicate payment.")
+        elif r.status == "unmatched":
+            lines.append("- No open invoice of this vendor matches its reference or amount.")
+        return "\n".join(lines)
+
+    def _invoice_payments(self, data):
+        s, as_of = data["status"], data["as_of"]
+        head = (f"**{s.invoice_id}** ({s.vendor_name}, {money(s.amount, s.currency)}, "
+                f"{STATUS_LABEL[s.status].lower()} as of {d(as_of)})")
+        if data["allocated"]:
+            lines = [f"{head} is tied to:"]
+            for p, amt, rule in data["allocated"]:
+                lines.append(f"- **{p.payment_id}** on {d(p.payment_date)}: {money(amt, p.currency)} applied "
+                             f"(payment {money(p.amount, p.currency)}, reference \"{p.reference}\"; "
+                             f"{RULE_LABEL.get(rule, rule)})")
+            if s.outstanding > 0:
+                lines.append(f"- Still outstanding: **{money(s.outstanding, s.currency)}**")
+            return "\n".join(lines)
+        if data["candidates"]:
+            ids = ", ".join(p.payment_id for p in data["candidates"])
+            return f"{head} has no confirmed payment yet, but {ids} may belong to it. Say **what needs my review** to decide."
+        if data["later"]:
+            ids = ", ".join(f"{p.payment_id} ({d(p.payment_date)})" for p in data["later"])
+            return f"{head} has no payment up to {d(as_of)}. A later payment quotes it: {ids}."
+        return f"{head} has no payment tied to it yet."
+
     def _export(self, data):
-        return (f"Exported {data['rows']} invoice rows for {self._vendor(data['vendor'])} as of {d(data['as_of'])} "
+        return (f"Exported {data['rows']} {(data.get('what') or 'invoices')[:-1]} rows for {self._vendor(data['vendor'])} as of {d(data['as_of'])} "
                 f"to `{Path(data['path']).name}` (in the `output/` folder). Use the **Download** button in the sidebar.")
 
     def _unknown(self, data):

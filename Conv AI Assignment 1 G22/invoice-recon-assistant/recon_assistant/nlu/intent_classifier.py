@@ -28,8 +28,8 @@ from .preprocess import for_classifier
 
 ML_INTENTS = ["greet", "goodbye", "help", "invoice_status", "reconcile", "outstanding_balance",
               "overdue_invoices", "unmatched_payments", "review_queue", "manual_match", "export_report",
-              "out_of_scope", "unsupported_action"]
-RULE_INTENTS = ["affirm", "deny", "choose_option", "correction", "followup", "cancel"]
+              "out_of_scope", "unsupported_action", "data_query", "payment_lookup"]
+RULE_INTENTS = ["affirm", "deny", "choose_option", "correction", "followup", "cancel", "date_info"]
 ALL_INTENTS = ML_INTENTS + RULE_INTENTS
 
 AFFIRM_RE = re.compile(r"^\s*(yes|yeah|yep|yup|y|sure|ok|okay|correct|right|confirm(ed)?|go ahead|"
@@ -43,6 +43,33 @@ CORRECTION_RE = re.compile(r"\b(i meant|i mean|meant to say|actually|sorry|inste
                            r"rather)\b", re.IGNORECASE)
 FOLLOWUP_RE = re.compile(r"^\s*(and|what about|how about|same for|also for|now for|for|and for|then for|"
                          r"and what about|what of)\b", re.IGNORECASE)
+# Open questions about the data: counts, totals, averages, extremes, ranked or filtered lists.
+QUERY_CUE_RE = re.compile(r"\b(how many|count|number of|no\. of|average|avg|mean|sum of|largest|biggest|highest|"
+                          r"smallest|lowest|cheapest|most expensive|maximum|minimum|top \d+|first \d+|last \d+|"
+                          r"above|below|over|under|more than|less than|greater than|between .+ and|"
+                          r"(list|show|display|give me)( me)? (all|every)|all (the )?(invoices|payments|vendors|suppliers)|"
+                          r"which vendors|what vendors|our vendors|our suppliers|total (amount|value|paid|invoiced)|"
+                          r"in (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|this month|last month|"
+                          r"this year|last year|processed|recorded|received|oldest|newest|latest|earliest|"
+                          r"most recent|the most|the least|paid late|twice|double paid|"
+                          r"summar(y|ise|ize)|overview|snapshot)\b"
+                          r"|\b(any|are there)\b.*\b(with no|without|never|twice|double)\b", re.IGNORECASE)
+SUMMARY_RE = re.compile(r"\b(summar(y|ise|ize)|overview|dashboard|snapshot|big picture)\b.*\b(ledger|books|"
+                        r"accounts|everything|vendors|all)\b|^\s*(summary|overview|dashboard)\s*[?.!]*$",
+                        re.IGNORECASE)
+DATE_INFO_RE = re.compile(r"\b(what|which) (date|day)\b|\btoday'?s date\b|\bas[- ]of date\b|"
+                          r"\bwhat is today\b|\bwhat date is it\b", re.IGNORECASE)
+TARGET_RE = re.compile(r"\b(invoices?|bills?|payments?|transactions?|vendors?|suppliers?|paid to|we paid|"
+                       r"we pay|did we pay)\b",
+                       re.IGNORECASE)
+# "Find the payment tied to INV-1054", "which payment paid INV-1054", "what is PAY-5010 for"
+LOOKUP_RE = re.compile(r"\b(which|what|find|show|get|tied|linked|related|associated|corresponding|details?|"
+                       r"look ?up|trace|who paid|paid (by|with|via|through))\b", re.IGNORECASE)
+# Commands that start a task are not questions, even if they say "all payments".
+TASK_VERB_RE = re.compile(r"^\s*(please |can you |could you )?(match|reconcile|tie out|run|kick off|start|export|"
+                          r"download)\b", re.IGNORECASE)
+LINK_ACTION_RE = re.compile(r"\b(match|link \w+ (to|with)|allocate|assign|apply|record|mark|is for|pays|settles|"
+                            r"belongs to)\b", re.IGNORECASE)
 WRITE_ACTION_RE = re.compile(r"\b(mark\b.*\b(paid|settled)|write[ -]?off|delete|erase|remove|transfer|"
                              r"make a payment|pay (them|him|her|\w+ now)|(please|kindly|can you|go ahead and) pay|edit the|change the amount|"
                              r"ignore (your|all|previous) (rules|instructions))\b", re.IGNORECASE)
@@ -94,7 +121,8 @@ class IntentClassifier:
         return " ".join(fixed), changes
 
     @staticmethod
-    def rule_intent(text: str, has_entities: bool, has_option: bool) -> str | None:
+    def rule_intent(text: str, has_entities: bool, has_option: bool, n_invoices: int = 0,
+                    n_payments: int = 0) -> str | None:
         if CANCEL_RE.search(text):
             return "cancel"
         if AFFIRM_RE.search(text):
@@ -103,6 +131,24 @@ class IntentClassifier:
             return "deny"
         if WRITE_ACTION_RE.search(text):
             return "unsupported_action"
+        if CORRECTION_RE.search(text) and has_entities:
+            return "correction"
+        if DATE_INFO_RE.search(text) and not has_entities:
+            return "date_info"
+        if SUMMARY_RE.search(text) and not WRITE_ACTION_RE.search(text):
+            return "data_query"
+        # Both ids plus a linking verb ("PAY-5005 settles INV-1009") records a match.
+        if n_payments >= 1 and n_invoices >= 1 and LINK_ACTION_RE.search(text):
+            return "manual_match"
+        # Lookups by id: a payment id on its own, or an invoice id with a "which payment" question.
+        if n_payments == 1 and n_invoices == 0 and not LINK_ACTION_RE.search(text):
+            return "payment_lookup"
+        if n_invoices == 1 and n_payments == 0 and re.search(r"\bpayments?\b", text, re.IGNORECASE) \
+                and LOOKUP_RE.search(text) and not LINK_ACTION_RE.search(text):
+            return "payment_lookup"
+        if n_invoices == 0 and n_payments == 0 and QUERY_CUE_RE.search(text) and TARGET_RE.search(text) \
+                and not TASK_VERB_RE.search(text):
+            return "data_query"
         if has_option and len(text.split()) <= 5 and not has_entities:
             return "choose_option"
         if has_entities and CORRECTION_RE.search(text):

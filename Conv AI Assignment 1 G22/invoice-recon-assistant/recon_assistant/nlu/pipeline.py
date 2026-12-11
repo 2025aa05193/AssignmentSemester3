@@ -19,6 +19,7 @@ from .entities import ALL_VENDORS, Entities, VendorLexicon, extract
 from .intent_classifier import ML_INTENTS, IntentClassifier
 from .llm_fallback import LLMFallback
 from .preprocess import clean, is_gibberish
+from .query_parser import looks_like_query
 
 MASK_TOKENS = {"invoice_ids": "invoiceid", "payment_ids": "paymentid", "vendors": "vendorname",
                "dates": "datetoken", "amounts": "amounttoken"}
@@ -84,7 +85,8 @@ class NLUPipeline:
         elif is_gibberish(cleaned) and not ents.has_slot_values():
             intent, conf, source = "out_of_scope", 1.0, "rule"
         else:
-            rule = self.classifier.rule_intent(cleaned, ents.has_slot_values(), ents.option is not None)
+            rule = self.classifier.rule_intent(cleaned, ents.has_slot_values(), ents.option is not None,
+                                               len(ents.invoice_ids), len(ents.payment_ids))
             if rule:
                 intent, conf, source = rule, 1.0, "rule"
             else:
@@ -94,6 +96,8 @@ class NLUPipeline:
                     llm_label = self.llm.classify(cleaned, ML_INTENTS) if self.llm else None
                     if llm_label:
                         intent, conf, source = llm_label, self.threshold, "llm"
+                    elif looks_like_query(cleaned):
+                        intent, conf, source = "data_query", self.threshold, "query_fallback"
                     else:
                         source = "ml_low_confidence"
         return NLUResult(text, cleaned, masked, intent, conf, source, ents, alternatives,

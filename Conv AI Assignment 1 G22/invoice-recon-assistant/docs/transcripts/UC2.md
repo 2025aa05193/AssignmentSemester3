@@ -4,7 +4,7 @@ Session `transcript-UC2`, today fixed at 2026-11-30.
 
 **User (1):** Reconcile Stark Packaging
 
-<sub>intent `reconcile` (0.98, ml) · acts `reconcile_summary` · 2 ms</sub>
+<sub>intent `reconcile` (0.99, ml) · acts `reconcile_summary` · 2 ms</sub>
 
 **Assistant:**
 
@@ -27,7 +27,7 @@ Needs attention: possible duplicate/over-payment: PAY-5017 (₹8,750.00).
 
 **User (2):** which ones are overdue?
 
-<sub>intent `overdue_invoices` (0.93, ml) · acts `balance` · 2 ms</sub>
+<sub>intent `overdue_invoices` (0.90, ml) · acts `balance` · 2 ms</sub>
 
 **Assistant:**
 

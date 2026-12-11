@@ -4,7 +4,7 @@ Session `transcript-UC5`, today fixed at 2026-11-30.
 
 **User (1):** How much do we owe Initech as of 31 Oct 2026?
 
-<sub>intent `outstanding_balance` (0.93, ml) · acts `balance` · 2 ms</sub>
+<sub>intent `outstanding_balance` (0.93, ml) · acts `balance` · 3 ms</sub>
 
 **Assistant:**
 
@@ -58,7 +58,7 @@ Outstanding invoices for **Initrode Office Furniture** as of 30 Nov 2026:
 
 **User (4):** what needs my review
 
-<sub>intent `review_queue` (0.88, ml) · acts `review_queue, ask_choose` · 2 ms</sub>
+<sub>intent `review_queue` (0.88, ml) · acts `review_queue, ask_choose` · 1 ms</sub>
 
 **Assistant:**
 
@@ -76,7 +76,7 @@ Which one is it? Reply with the option number or invoice number, or **none**.
 
 **User (5):** INV-1006
 
-<sub>intent `invoice_status` (0.95, ml) · acts `resolution_applied, ask_confirm_combined` · 1 ms</sub>
+<sub>intent `invoice_status` (0.92, ml) · acts `resolution_applied, ask_confirm_combined` · 1 ms</sub>
 
 **Assistant:**
 

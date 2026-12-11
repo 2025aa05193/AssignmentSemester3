@@ -2,13 +2,15 @@
 
 Assignment selection: Appendix A, Finance, Project 22 — Invoice Reconciliation Assistant.
 
-The Invoice Reconciliation Assistant is a local conversational application for accounts-payable work. Users ask in everyday language whether an invoice is paid, what is owed to a vendor or what is overdue, instead of filtering spreadsheets by hand. The assistant matches vendor invoices to outgoing payments, asks the user to decide when a payment could belong to more than one invoice, reports outstanding and overdue balances, and exports the result as CSV. Every figure it reports comes from a deterministic, explainable matching engine, never from a language model.
+The Invoice Reconciliation Assistant is a local conversational application for accounts-payable work. Users ask about invoices, payments and vendors in their own words, from "is this invoice paid?" to "how many invoices were paid late?" or "which vendor do we owe the most?", instead of filtering spreadsheets by hand. The assistant matches vendor invoices to outgoing payments, asks the user to decide when a payment could belong to more than one invoice, reports outstanding and overdue balances, and exports the result as CSV. Every figure it reports comes from a deterministic, explainable matching engine, never from a language model.
 
 ## Features
 
 - Streamlit chat interface with sample prompts, a data preview, a match-decision audit log and CSV download; a terminal chat and a Python API are also included.
 - Hybrid local NLU: text normalisation, rule-based dialogue-control intents (yes/no, option choice, correction, follow-up, cancel) and a TF-IDF + logistic-regression intent classifier with a confidence threshold. An LLM fallback (OpenAI-compatible API or Ollama) can be switched on for low-confidence messages.
 - Entity extraction for invoice and payment numbers in loose formats (INV-1012, inv 1012, INV1012, invoice #1012), vendor names with typo tolerance, dates (31 Oct 2026, 2026-10-31, 31/10/2026, end of last month, today) and amounts (₹15,000, Rs 15000, 12.4k).
+- Open questions about the data, answered from the ledger rather than from fixed templates: counts ("How many invoices are processed?"), totals and averages ("Total paid to Globex in October"), extremes ("Largest invoice", "Oldest unpaid invoice"), rankings ("Top 5 payments", "Which vendor do we owe the most?"), and lists filtered by vendor, status, amount, currency, issue date, due date or payment date. A filtered list can be exported as CSV.
+- Lookups by id: "Find the payment tied to INV-1012", "What is PAY-5010 for?"
 - Multi-turn dialogue: carries the vendor and date across questions ("and for Globex?"), asks for missing information and resumes the original request, and asks which vendor is meant when a name is ambiguous.
 - Conversational corrections: "I meant Initrode", "use 30 Nov instead", "not INV-1015 but INV-1017", and changing an earlier match decision ("actually PAY-5004 is for INV-1007").
 - Matching rules: invoice number in the payment reference; small amount differences such as bank fees; part payments; same vendor and same amount; one payment covering several invoices; duplicate payments; payments with no invoice. Ambiguous and combined matches are always confirmed by the user.
@@ -65,8 +67,20 @@ python -m pytest -q
 
 These are examples, not the only accepted phrasings:
 
+- How many invoices are processed?
+- Find the payment tied to INV-1003
+- What is PAY-5010 for?
 - Is my invoice paid?
 - Has inv 1003 been settled?
+- Which vendor do we owe the most?
+- Total paid to Globex in October
+- Average invoice amount
+- Top 3 payments
+- List invoices above 20k due in December
+- Which invoices were paid late?
+- Did we pay Stark twice?
+- Any invoices with no payment?
+- What's the oldest unpaid invoice?
 - Reconcile Globex
 - Reconcile all vendors as of 31 Oct 2026
 - What do we owe Initech as of end of last month?
@@ -89,11 +103,13 @@ Streamlit chat UI  /  terminal chat  /  Python API
 Assistant facade: load session → understand → decide → respond → save
         ↓
 NLU: normalisation → entity extraction → entity masking → intent classification
-     (rules → TF-IDF + logistic regression → optional LLM fallback)
+     (rules → TF-IDF + logistic regression → question parser / optional LLM fallback)
+     open questions → question parser → structured query (what, how, filters)
         ↓
 Dialogue manager: pending questions, corrections, follow-ups, slot filling, validation
         ↓
-Reconciliation service: matching rules, invoice status, balances, issues, CSV export
+Reconciliation service and query engine: matching rules, invoice status, balances,
+counts / totals / rankings / filtered lists, lookups, CSV export
         ↓
 Template responses (currency formatting) → SQLite (state, turn log, decision audit)
 ```
@@ -104,9 +120,9 @@ Diagrams of the architecture, the dialogue decision flow and the matching rules 
 
 - `app.py` — Streamlit entry point.
 - `recon_assistant/config.py` — settings read from environment variables or `.env`.
-- `recon_assistant/nlu/` — `preprocess.py` (normalisation, gibberish check), `entities.py` (ids, vendors, dates, amounts, options, negation), `intent_classifier.py` (rules, ML model, spell correction), `llm_fallback.py` (optional LLM), `pipeline.py` (end-to-end parse).
+- `recon_assistant/nlu/` — `preprocess.py` (normalisation, gibberish check), `entities.py` (ids, vendors, dates, amounts, options, negation), `intent_classifier.py` (rules, ML model, spell correction), `llm_fallback.py` (optional LLM), `query_parser.py` (open questions → structured query), `pipeline.py` (end-to-end parse).
 - `recon_assistant/dialogue/` — `state.py` (dialogue state and pending questions), `manager.py` (dialogue policy).
-- `recon_assistant/reconciliation/` — `repository.py` (validated CSV loader), `matcher.py` (matching rules), `service.py` (status, balances, validation, export).
+- `recon_assistant/reconciliation/` — `repository.py` (validated CSV loader), `matcher.py` (matching rules), `service.py` (status, balances, validation, export), `query.py` (open questions and lookups).
 - `recon_assistant/app/` — `assistant.py` (facade and error handling), `responses.py` (reply templates), `persistence.py` (SQLite store), `cli.py` (terminal chat).
 - `recon_assistant/ui/streamlit_app.py` — chat interface and sidebar.
 - `data/` — synthetic vendors, invoices, payments and the matching answer key; `data/nlu/` holds intent training and test sentences; `data/closegate/` holds a converted public benchmark.
@@ -148,6 +164,7 @@ The app creates `output/sessions.db` locally for conversation state and the deci
 ## Important limitations
 
 - The intent model is trained on a small set of synthetic English sentences. Unusual phrasings can fall below the confidence threshold and get "Sorry, I didn't understand"; Hindi and Hinglish are not supported.
+- Open questions are answered by a rule-based question parser. It covers counts, totals, averages, extremes, rankings and filters on vendor, status, amount, currency and dates. Questions that combine several of these in unusual ways, compare two periods ("October vs November"), or group by a field ("totals per month") are not supported yet.
 - Vendors are recognised only by the names and aliases in `vendors.csv`.
 - Combined-payment matching tries groups of 2–3 invoices, which is fine for small ledgers but slow for vendors with very many open invoices.
 - Payments must be dated on or after the invoice, so advance payments are reported as unmatched.

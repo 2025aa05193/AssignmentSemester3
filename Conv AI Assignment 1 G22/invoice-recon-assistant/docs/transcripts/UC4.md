@@ -4,7 +4,7 @@ Session `transcript-UC4`, today fixed at 2026-11-30.
 
 **User (1):** What do we owe in total as of 31 Oct 2026?
 
-<sub>intent `outstanding_balance` (0.85, ml) · acts `balance` · 2 ms</sub>
+<sub>intent `outstanding_balance` (0.84, ml) · acts `balance` · 2 ms</sub>
 
 **Assistant:**
 

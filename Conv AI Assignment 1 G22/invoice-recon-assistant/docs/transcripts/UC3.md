@@ -15,7 +15,7 @@ Vendors: Acme Supplies Pvt Ltd, Globex Logistics, Initech Software Services, Ini
 
 **User (2):** Globex
 
-<sub>intent `outstanding_balance` (0.51, ml) · acts `reconcile_summary, ask_choose` · 1 ms</sub>
+<sub>intent `outstanding_balance` (0.44, ml_low_confidence) · acts `reconcile_summary, ask_choose` · 2 ms</sub>
 
 **Assistant:**
 

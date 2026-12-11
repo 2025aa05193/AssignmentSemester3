@@ -1,15 +1,21 @@
 {
   "intent": {
-    "n": 62,
-    "accuracy": 0.9839,
-    "macro_f1": 0.978,
-    "accuracy_as_acted_on": 0.9194,
-    "low_confidence_rate": 0.0968,
+    "n": 82,
+    "accuracy": 0.9756,
+    "macro_f1": 0.9625,
+    "accuracy_as_acted_on": 0.9268,
+    "low_confidence_rate": 0.0854,
     "per_intent": {
-      "export_report": {
+      "data_query": {
         "precision": 1.0,
         "recall": 1.0,
         "f1-score": 1.0,
+        "support": 10.0
+      },
+      "export_report": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
         "support": 3.0
       },
       "goodbye": {
@@ -49,9 +55,9 @@
         "support": 3.0
       },
       "outstanding_balance": {
-        "precision": 1.0,
+        "precision": 0.8571428571428571,
         "recall": 1.0,
-        "f1-score": 1.0,
+        "f1-score": 0.9230769230769231,
         "support": 6.0
       },
       "overdue_invoices": {
@@ -59,6 +65,12 @@
         "recall": 1.0,
         "f1-score": 1.0,
         "support": 7.0
+      },
+      "payment_lookup": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
       },
       "reconcile": {
         "precision": 1.0,
@@ -82,28 +94,35 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1-score": 1.0,
-        "support": 4.0
+        "support": 6.0
       },
-      "accuracy": 0.9838709677419355,
+      "accuracy": 0.975609756097561,
       "macro avg": {
-        "precision": 0.9807692307692307,
-        "recall": 0.9807692307692307,
-        "f1-score": 0.9780219780219781,
-        "support": 62.0
+        "precision": 0.9738095238095238,
+        "recall": 0.961111111111111,
+        "f1-score": 0.9624908424908425,
+        "support": 82.0
       },
       "weighted avg": {
-        "precision": 0.9879032258064516,
-        "recall": 0.9838709677419355,
-        "f1-score": 0.9838709677419355,
-        "support": 62.0
+        "precision": 0.9804006968641115,
+        "recall": 0.975609756097561,
+        "f1-score": 0.974859287054409,
+        "support": 82.0
       }
     },
     "errors": [
       {
+        "text": "i want to download the outstanding list",
+        "gold": "export_report",
+        "pred": "outstanding_balance",
+        "confidence": 0.339,
+        "source": "ml_low_confidence"
+      },
+      {
         "text": "namaste",
         "gold": "greet",
         "pred": "out_of_scope",
-        "confidence": 0.158,
+        "confidence": 0.141,
         "source": "ml_low_confidence"
       }
     ]

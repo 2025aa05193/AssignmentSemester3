@@ -13,8 +13,9 @@ import streamlit as st
 
 from recon_assistant.app.assistant import Assistant
 
-EXAMPLES = ["Is my invoice paid?", "Reconcile Globex", "What do we owe Initech as of 31 Oct 2026?",
-            "What is overdue?", "Show unmatched payments", "Export the report"]
+EXAMPLES = ["How many invoices are processed?", "Reconcile Globex", "Find the payment tied to INV-1003",
+            "Which vendor do we owe the most?", "What do we owe Initech as of 31 Oct 2026?",
+            "Total paid in October", "Is my invoice paid?", "Export the report"]
 
 
 @st.cache_resource(show_spinner="Loading data and training the intent model...")
@@ -87,6 +88,6 @@ def main() -> None:
                 with st.expander("NLU and state"):
                     st.code(json.dumps(msg["debug"], indent=2, default=str), language="json")
 
-    if prompt := st.chat_input("Ask about invoices, payments or balances"):
+    if prompt := st.chat_input("Ask anything about invoices, payments or vendors"):
         send(bot, prompt)
         st.rerun()
