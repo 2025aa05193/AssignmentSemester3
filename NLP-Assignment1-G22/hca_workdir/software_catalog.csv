@@ -1,0 +1,8 @@
+name,aliases,monthly_cost_inr,allowed_types,min_grade,departments,approval_required,seats_available
+Tableau,tableau|tableau desktop,5800,FTE,3,*,0,5
+Power BI Pro,power bi pro|power bi|powerbi|pbi,850,FTE|Contractor,1,*,0,20
+Adobe Photoshop,adobe photoshop|photoshop,1900,FTE,1,Marketing|Design,1,3
+Visio,visio|microsoft visio|ms visio,1250,FTE|Contractor,2,*,0,10
+SAP GUI,sap gui|sap,0,FTE,2,Finance|Sales,1,15
+IntelliJ IDEA,intellij idea|intellij|jetbrains intellij,4100,FTE|Contractor,1,Engineering,0,8
+AutoCAD,autocad|auto cad,16500,FTE,3,Engineering,1,0

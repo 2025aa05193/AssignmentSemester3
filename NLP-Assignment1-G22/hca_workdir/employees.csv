@@ -1,0 +1,9 @@
+employee_id,name,department,employment_type,grade,manager,active
+EMP1001,Asha R.,Finance,FTE,5,EMP2001,1
+EMP1002,Rahul M.,Sales,FTE,4,EMP2002,1
+EMP1003,Priya N.,Marketing,FTE,3,EMP2003,1
+EMP1004,Vikram S.,Engineering,FTE,6,EMP2004,1
+EMP1005,Neha K.,Engineering,Contractor,3,EMP2004,1
+EMP1006,Arjun D.,HR,Intern,1,EMP2005,1
+EMP1007,Meera I.,Sales,FTE,7,EMP2002,1
+EMP1008,Kiran P.,Finance,FTE,4,EMP2001,0

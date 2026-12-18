@@ -1,0 +1,6 @@
+ticket_id,employee_id,category,priority,status,assigned_group,created,sla_due,description,asset_tag,session_id,idempotency_key
+TKT-10001,EMP1002,email,P3,RESOLVED,Messaging L2,2026-11-02 10:12,2026-11-05 10:12,Shared mailbox not syncing,,seed,
+TKT-10002,EMP1001,hardware,P3,IN_PROGRESS,Field Support,2026-12-08 09:40,2026-12-11 09:40,Docking station not detecting monitor,,seed,
+TKT-10003,EMP1005,vpn,P2,ON_HOLD,Network L2,2026-12-10 14:05,2026-12-10 22:05,GlobalConnect drops every 10 minutes,,seed,
+TKT-10004,EMP1003,access,P4,NEW,Identity L1,2026-12-11 16:20,2026-12-25 16:20,Request access to marketing share,,seed,
+TKT-10005,EMP1004,software,P1,RESOLVED,Platform L2,2026-10-21 07:55,2026-10-21 11:55,Build server licence outage,,seed,
